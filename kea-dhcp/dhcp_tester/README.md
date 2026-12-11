@@ -39,6 +39,7 @@
 * **Rendszergazdai jogosultság** ajánlott a helyi UDP 68-as port foglalásához.
 * A **Windows Defender Tűzfalon** engedélyezni kell a bejövő UDP 68-as portú forgalmat, ellenkező esetben a szerver válaszai `TIMEOUT` hibával elakadhatnak.
 ## Eredmény
-![powershell](DHXP_DORA.png)
 
-![wireshark](DHXP_DORA-ws.png)
+![powershell](./DHCP_DORA.png)
+
+![wireshark](./DHCP_DORA-ws.png)
