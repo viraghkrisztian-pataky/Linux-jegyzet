@@ -1,0 +1,625 @@
+Dec 10 07:00:18 dc1 smbd_audit[2742]: szabo|10.0.0.23|pwrite|ok|5259|/srv/samba/kozos/Kozos/iskolai_naptar.ods
+Dec 10 07:00:25 dc1 smbd_audit[1814]: szabo|10.0.0.23|close|ok|/srv/samba/tanarok/Dokumentumok/ertekezlet.docx
+Dec 10 07:00:28 dc1 smbd_audit[8155]: kovacs|10.0.0.21|opendir|ok|/srv/samba/oktatas/Kozos/iskolai_naptar.ods
+Dec 10 07:00:49 dc1 smbd_audit[2213]: kovacs|10.0.0.21|mkdir|ok|/srv/samba/tanarok/Munka/uj_mappa
+Dec 10 07:00:57 dc1 smbd_audit[1963]: toth|10.0.0.25|connect|ok|/srv/samba/tanarok/Kozos/iskolai_naptar.ods
+Dec 10 07:01:01 dc1 smbd_audit[6254]: toth|10.0.0.25|pread|ok|35946|/srv/samba/kozos/Prezentaciok/samba_alapok.pptx
+Dec 10 07:01:20 dc1 smbd_audit[4278]: toth|10.0.0.25|opendir|ok|/srv/samba/tanarok/Vizsgak/2026/feladatsor.docx
+Dec 10 07:01:27 dc1 smbd_audit[9333]: szabo|10.0.0.23|pread|ok|41079|/srv/samba/kozos/Tananyag/halozatok.pdf
+Dec 10 07:01:42 dc1 smbd_audit[7124]: toth|10.0.0.25|pread|ok|61030|/srv/samba/oktatas/Archivum/2025/osszesites.zip
+Dec 10 07:01:45 dc1 smbd_audit[6119]: szabo|10.0.0.23|pwrite|ok|16509|/srv/samba/kozos/Vizsgak/2026/feladatsor.docx
+Dec 10 07:02:05 dc1 smbd_audit[2399]: toth|10.0.0.25|pwrite|ok|19382|/srv/samba/oktatas/Archivum/2025/osszesites.zip
+Dec 10 07:02:16 dc1 smbd_audit[3690]: kovacs|10.0.0.21|opendir|ok|/srv/samba/tanarok/Kozos/iskolai_naptar.ods
+Dec 10 07:02:19 dc1 smbd_audit[6340]: kiss|10.0.0.24|rename|ok|/srv/samba/oktatas/Dokumentumok/ertekezlet.docx|/srv/samba/oktatas/Dokumentumok/ertekezlet.docx.bak
+Dec 10 07:02:34 dc1 smbd_audit[2326]: szabo|10.0.0.23|pwrite|ok|38516|/srv/samba/tanarok/Archivum/2025/osszesites.zip
+Dec 10 07:02:36 dc1 smbd_audit[6272]: kovacs|10.0.0.21|pwrite|ok|4771|/srv/samba/oktatas/Beosztas/december.xlsx
+Dec 10 07:02:58 dc1 smbd_audit[6885]: toth|10.0.0.25|open|ok|w|/srv/samba/tanarok/Beosztas/december.xlsx
+Dec 10 07:03:02 dc1 smbd_audit[9288]: kovacs|10.0.0.21|opendir|ok|/srv/samba/oktatas/Archivum/2025/osszesites.zip
+Dec 10 07:03:10 dc1 smbd_audit[7719]: kovacs|10.0.0.21|opendir|ok|/srv/samba/kozos/Prezentaciok/samba_alapok.pptx
+Dec 10 07:03:23 dc1 smbd_audit[5752]: kiss|10.0.0.24|opendir|ok|/srv/samba/oktatas/Tananyag/halozatok.pdf
+Dec 10 07:03:35 dc1 smbd_audit[7433]: nagy|10.0.0.22|pwrite|ok|65161|/srv/samba/oktatas/Prezentaciok/samba_alapok.pptx
+Dec 10 07:03:43 dc1 smbd_audit[5022]: nagy|10.0.0.22|opendir|ok|/srv/samba/kozos/Tananyag/halozatok.pdf
+Dec 10 07:03:48 dc1 smbd_audit[8064]: kovacs|10.0.0.21|open|ok|r|/srv/samba/oktatas/Vizsgak/2026/feladatsor.docx
+Dec 10 07:04:11 dc1 smbd_audit[9645]: toth|10.0.0.25|rename|ok|/srv/samba/oktatas/Archivum/2025/osszesites.zip|/srv/samba/oktatas/Archivum/2025/osszesites.zip.bak
+Dec 10 07:04:36 dc1 smbd_audit[7628]: toth|10.0.0.25|pread|ok|57592|/srv/samba/tanarok/Dokumentumok/ertekezlet.docx
+Dec 10 07:04:57 dc1 smbd_audit[7760]: kiss|10.0.0.24|opendir|ok|/srv/samba/oktatas/Kozos/iskolai_naptar.ods
+Dec 10 07:05:12 dc1 smbd_audit[3859]: kovacs|10.0.0.21|rename|ok|/srv/samba/kozos/Tananyag/halozatok.pdf|/srv/samba/kozos/Tananyag/halozatok.pdf.bak
+Dec 10 07:05:31 dc1 smbd_audit[3678]: kovacs|10.0.0.21|opendir|ok|/srv/samba/oktatas/Dokumentumok/ertekezlet.docx
+Dec 10 07:05:38 dc1 smbd_audit[7364]: toth|10.0.0.25|pwrite|ok|5120|/srv/samba/kozos/Archivum/2025/osszesites.zip
+Dec 10 07:05:58 dc1 smbd_audit[7166]: nagy|10.0.0.22|rename|ok|/srv/samba/tanarok/Prezentaciok/samba_alapok.pptx|/srv/samba/tanarok/Prezentaciok/samba_alapok.pptx.bak
+Dec 10 07:06:13 dc1 smbd_audit[9070]: kiss|10.0.0.24|close|ok|/srv/samba/kozos/Tananyag/halozatok.pdf
+Dec 10 07:06:37 dc1 smbd_audit[6813]: kiss|10.0.0.24|opendir|ok|/srv/samba/oktatas/Tananyag/halozatok.pdf
+Dec 10 07:06:54 dc1 smbd_audit[7126]: szabo|10.0.0.23|pread|ok|13960|/srv/samba/oktatas/Vizsgak/2026/feladatsor.docx
+Dec 10 07:07:15 dc1 smbd_audit[2691]: nagy|10.0.0.22|pwrite|ok|20047|/srv/samba/tanarok/Dokumentumok/ertekezlet.docx
+Dec 10 07:07:27 dc1 smbd_audit[4850]: szabo|10.0.0.23|close|ok|/srv/samba/tanarok/Archivum/2025/osszesites.zip
+Dec 10 07:07:52 dc1 smbd_audit[4397]: toth|10.0.0.25|pwrite|ok|40700|/srv/samba/tanarok/Archivum/2025/osszesites.zip
+Dec 10 07:08:08 dc1 smbd_audit[7025]: nagy|10.0.0.22|opendir|ok|/srv/samba/oktatas/Diakok/osztalylista.xlsx
+Dec 10 07:08:31 dc1 smbd_audit[6840]: kovacs|10.0.0.21|pread|ok|13202|/srv/samba/kozos/Prezentaciok/samba_alapok.pptx
+Dec 10 07:08:43 dc1 smbd_audit[2519]: kiss|10.0.0.24|rename|ok|/srv/samba/tanarok/Archivum/2025/osszesites.zip|/srv/samba/tanarok/Archivum/2025/osszesites.zip.bak
+Dec 10 07:08:50 dc1 smbd_audit[9107]: nagy|10.0.0.22|pread|ok|22645|/srv/samba/kozos/Diakok/osztalylista.xlsx
+Dec 10 07:09:02 dc1 smbd_audit[2589]: toth|10.0.0.25|pread|ok|43305|/srv/samba/tanarok/Dokumentumok/ertekezlet.docx
+Dec 10 07:09:16 dc1 smbd_audit[6647]: kovacs|10.0.0.21|pread|ok|12211|/srv/samba/oktatas/Diakok/osztalylista.xlsx
+Dec 10 07:09:19 dc1 smbd_audit[3802]: kovacs|10.0.0.21|pread|ok|49228|/srv/samba/tanarok/Kozos/iskolai_naptar.ods
+Dec 10 07:09:34 dc1 smbd_audit[3594]: nagy|10.0.0.22|opendir|ok|/srv/samba/kozos/Dokumentumok/ertekezlet.docx
+Dec 10 07:09:39 dc1 smbd_audit[3346]: toth|10.0.0.25|pwrite|ok|23476|/srv/samba/tanarok/Beosztas/december.xlsx
+Dec 10 07:09:44 dc1 smbd_audit[8307]: kovacs|10.0.0.21|pread|ok|61698|/srv/samba/kozos/Tananyag/halozatok.pdf
+Dec 10 07:10:01 dc1 smbd_audit[5140]: nagy|10.0.0.22|open|ok|w|/srv/samba/kozos/Dokumentumok/ertekezlet.docx
+Dec 10 07:10:06 dc1 smbd_audit[2197]: toth|10.0.0.25|pread|ok|55181|/srv/samba/oktatas/Prezentaciok/samba_alapok.pptx
+Dec 10 07:10:23 dc1 smbd_audit[3342]: szabo|10.0.0.23|close|ok|/srv/samba/oktatas/Kozos/iskolai_naptar.ods
+Dec 10 07:10:48 dc1 smbd_audit[4200]: toth|10.0.0.25|close|ok|/srv/samba/kozos/Dokumentumok/ertekezlet.docx
+Dec 10 07:11:04 dc1 smbd_audit[3171]: toth|10.0.0.25|opendir|ok|/srv/samba/kozos/Vizsgak/2026/feladatsor.docx
+Dec 10 07:11:22 dc1 smbd_audit[9105]: toth|10.0.0.25|pwrite|ok|35293|/srv/samba/kozos/Archivum/2025/osszesites.zip
+Dec 10 07:11:24 dc1 smbd_audit[2801]: kovacs|10.0.0.21|open|ok|w|/srv/samba/tanarok/Dokumentumok/ertekezlet.docx
+Dec 10 07:11:27 dc1 smbd_audit[8462]: toth|10.0.0.25|pwrite|ok|60312|/srv/samba/oktatas/Dokumentumok/ertekezlet.docx
+Dec 10 07:11:44 dc1 smbd_audit[9032]: szabo|10.0.0.23|pwrite|ok|30156|/srv/samba/tanarok/Diakok/osztalylista.xlsx
+Dec 10 07:11:51 dc1 smbd_audit[8532]: toth|10.0.0.25|mkdir|ok|/srv/samba/kozos/Munka/uj_mappa
+Dec 10 07:11:54 dc1 smbd_audit[5142]: nagy|10.0.0.22|open|ok|w|/srv/samba/oktatas/Tananyag/halozatok.pdf
+Dec 10 07:11:58 dc1 smbd_audit[3730]: kiss|10.0.0.24|pwrite|ok|51888|/srv/samba/kozos/Diakok/osztalylista.xlsx
+Dec 10 07:12:13 dc1 smbd_audit[4797]: szabo|10.0.0.23|close|ok|/srv/samba/kozos/Prezentaciok/samba_alapok.pptx
+Dec 10 07:12:35 dc1 smbd_audit[4865]: kovacs|10.0.0.21|opendir|ok|/srv/samba/oktatas/Beosztas/december.xlsx
+Dec 10 07:12:48 dc1 smbd_audit[6756]: nagy|10.0.0.22|rename|ok|/srv/samba/tanarok/Kozos/iskolai_naptar.ods|/srv/samba/tanarok/Kozos/iskolai_naptar.ods.bak
+Dec 10 07:13:00 dc1 smbd_audit[1519]: kiss|10.0.0.24|open|ok|rw|/srv/samba/kozos/Archivum/2025/osszesites.zip
+Dec 10 07:13:13 dc1 smbd_audit[6631]: szabo|10.0.0.23|pread|ok|1697|/srv/samba/tanarok/Beosztas/december.xlsx
+Dec 10 07:13:17 dc1 smbd_audit[4944]: toth|10.0.0.25|pread|ok|4725|/srv/samba/tanarok/Prezentaciok/samba_alapok.pptx
+Dec 10 07:13:26 dc1 smbd_audit[3322]: kovacs|10.0.0.21|open|ok|r|/srv/samba/kozos/Prezentaciok/samba_alapok.pptx
+Dec 10 07:13:43 dc1 smbd_audit[9303]: kiss|10.0.0.24|pread|ok|35678|/srv/samba/tanarok/Prezentaciok/samba_alapok.pptx
+Dec 10 07:14:06 dc1 smbd_audit[4203]: szabo|10.0.0.23|opendir|ok|/srv/samba/kozos/Prezentaciok/samba_alapok.pptx
+Dec 10 07:14:27 dc1 smbd_audit[2651]: kiss|10.0.0.24|mkdir|ok|/srv/samba/kozos/Munka/uj_mappa
+Dec 10 07:14:31 dc1 smbd_audit[8634]: szabo|10.0.0.23|opendir|ok|/srv/samba/kozos/Diakok/osztalylista.xlsx
+Dec 10 07:14:40 dc1 smbd_audit[3317]: kovacs|10.0.0.21|mkdir|ok|/srv/samba/oktatas/Munka/uj_mappa
+Dec 10 07:14:46 dc1 smbd_audit[5490]: kovacs|10.0.0.21|mkdir|ok|/srv/samba/tanarok/Munka/uj_mappa
+Dec 10 07:15:07 dc1 smbd_audit[6197]: kovacs|10.0.0.21|mkdir|ok|/srv/samba/kozos/Munka/uj_mappa
+Dec 10 07:15:13 dc1 smbd_audit[5632]: toth|10.0.0.25|pread|ok|44562|/srv/samba/kozos/Prezentaciok/samba_alapok.pptx
+Dec 10 07:15:14 dc1 smbd_audit[9484]: szabo|10.0.0.23|connect|ok|/srv/samba/kozos/Prezentaciok/samba_alapok.pptx
+Dec 10 07:15:18 dc1 smbd_audit[8280]: toth|10.0.0.25|open|ok|w|/srv/samba/kozos/Beosztas/december.xlsx
+Dec 10 07:15:28 dc1 smbd_audit[4725]: kiss|10.0.0.24|rename|ok|/srv/samba/tanarok/Kozos/iskolai_naptar.ods|/srv/samba/tanarok/Kozos/iskolai_naptar.ods.bak
+Dec 10 07:15:51 dc1 smbd_audit[3489]: nagy|10.0.0.22|close|ok|/srv/samba/oktatas/Diakok/osztalylista.xlsx
+Dec 10 07:15:52 dc1 smbd_audit[2358]: kiss|10.0.0.24|close|ok|/srv/samba/oktatas/Dokumentumok/ertekezlet.docx
+Dec 10 07:16:14 dc1 smbd_audit[7440]: szabo|10.0.0.23|opendir|ok|/srv/samba/oktatas/Vizsgak/2026/feladatsor.docx
+Dec 10 07:16:24 dc1 smbd_audit[1941]: toth|10.0.0.25|pwrite|ok|45907|/srv/samba/tanarok/Prezentaciok/samba_alapok.pptx
+Dec 10 07:16:33 dc1 smbd_audit[7166]: kiss|10.0.0.24|open|ok|r|/srv/samba/kozos/Vizsgak/2026/feladatsor.docx
+Dec 10 07:16:40 dc1 smbd_audit[7042]: szabo|10.0.0.23|open|ok|w|/srv/samba/tanarok/Archivum/2025/osszesites.zip
+Dec 10 07:16:49 dc1 smbd_audit[9437]: nagy|10.0.0.22|open|ok|w|/srv/samba/kozos/Archivum/2025/osszesites.zip
+Dec 10 07:16:52 dc1 smbd_audit[3557]: nagy|10.0.0.22|opendir|ok|/srv/samba/kozos/Dokumentumok/ertekezlet.docx
+Dec 10 07:17:02 dc1 smbd_audit[5014]: kiss|10.0.0.24|open|ok|w|/srv/samba/tanarok/Dokumentumok/ertekezlet.docx
+Dec 10 07:17:22 dc1 smbd_audit[7581]: kovacs|10.0.0.21|pwrite|ok|47435|/srv/samba/tanarok/Vizsgak/2026/feladatsor.docx
+Dec 10 07:17:46 dc1 smbd_audit[3571]: szabo|10.0.0.23|opendir|ok|/srv/samba/tanarok/Beosztas/december.xlsx
+Dec 10 07:18:03 dc1 smbd_audit[3482]: kovacs|10.0.0.21|pwrite|ok|53741|/srv/samba/tanarok/Kozos/iskolai_naptar.ods
+Dec 10 07:18:22 dc1 smbd_audit[4967]: toth|10.0.0.25|close|ok|/srv/samba/tanarok/Dokumentumok/ertekezlet.docx
+Dec 10 07:18:34 dc1 smbd_audit[2918]: kovacs|10.0.0.21|opendir|ok|/srv/samba/kozos/Dokumentumok/ertekezlet.docx
+Dec 10 07:18:52 dc1 smbd_audit[5206]: kiss|10.0.0.24|pwrite|ok|41552|/srv/samba/oktatas/Dokumentumok/ertekezlet.docx
+Dec 10 07:19:16 dc1 smbd_audit[9440]: kiss|10.0.0.24|pread|ok|5106|/srv/samba/oktatas/Dokumentumok/ertekezlet.docx
+Dec 10 07:19:25 dc1 smbd_audit[2419]: toth|10.0.0.25|pwrite|ok|31566|/srv/samba/kozos/Tananyag/halozatok.pdf
+Dec 10 07:19:40 dc1 smbd_audit[9292]: szabo|10.0.0.23|open|ok|rw|/srv/samba/kozos/Diakok/osztalylista.xlsx
+Dec 10 07:19:50 dc1 smbd_audit[1965]: kiss|10.0.0.24|mkdir|ok|/srv/samba/kozos/Munka/uj_mappa
+Dec 10 07:19:55 dc1 smbd_audit[6635]: toth|10.0.0.25|opendir|ok|/srv/samba/tanarok/Diakok/osztalylista.xlsx
+Dec 10 07:19:56 dc1 smbd_audit[9103]: szabo|10.0.0.23|pwrite|ok|9257|/srv/samba/tanarok/Prezentaciok/samba_alapok.pptx
+Dec 10 07:20:00 dc1 smbd_audit[4766]: kovacs|10.0.0.21|rename|ok|/srv/samba/oktatas/Prezentaciok/samba_alapok.pptx|/srv/samba/oktatas/Prezentaciok/samba_alapok.pptx.bak
+Dec 10 07:20:25 dc1 smbd_audit[3141]: kiss|10.0.0.24|pread|ok|31074|/srv/samba/oktatas/Prezentaciok/samba_alapok.pptx
+Dec 10 07:20:41 dc1 smbd_audit[1486]: toth|10.0.0.25|rename|ok|/srv/samba/kozos/Prezentaciok/samba_alapok.pptx|/srv/samba/kozos/Prezentaciok/samba_alapok.pptx.bak
+Dec 10 07:20:56 dc1 smbd_audit[5601]: szabo|10.0.0.23|close|ok|/srv/samba/oktatas/Tananyag/halozatok.pdf
+Dec 10 07:20:59 dc1 smbd_audit[3522]: kiss|10.0.0.24|opendir|ok|/srv/samba/kozos/Diakok/osztalylista.xlsx
+Dec 10 07:21:20 dc1 smbd_audit[9535]: toth|10.0.0.25|opendir|ok|/srv/samba/oktatas/Archivum/2025/osszesites.zip
+Dec 10 07:21:33 dc1 smbd_audit[1606]: szabo|10.0.0.23|open|ok|w|/srv/samba/kozos/Archivum/2025/osszesites.zip
+Dec 10 07:21:43 dc1 smbd_audit[3505]: nagy|10.0.0.22|pwrite|ok|27081|/srv/samba/kozos/Beosztas/december.xlsx
+Dec 10 07:21:44 dc1 smbd_audit[6517]: kiss|10.0.0.24|open|ok|w|/srv/samba/oktatas/Kozos/iskolai_naptar.ods
+Dec 10 07:21:51 dc1 smbd_audit[1392]: szabo|10.0.0.23|mkdir|ok|/srv/samba/oktatas/Munka/uj_mappa
+Dec 10 07:22:04 dc1 smbd_audit[2451]: szabo|10.0.0.23|opendir|ok|/srv/samba/oktatas/Archivum/2025/osszesites.zip
+Dec 10 07:22:13 dc1 smbd_audit[2866]: szabo|10.0.0.23|close|ok|/srv/samba/oktatas/Prezentaciok/samba_alapok.pptx
+Dec 10 07:22:21 dc1 smbd_audit[5553]: kovacs|10.0.0.21|pwrite|ok|10271|/srv/samba/tanarok/Prezentaciok/samba_alapok.pptx
+Dec 10 07:22:33 dc1 smbd_audit[8208]: kiss|10.0.0.24|opendir|ok|/srv/samba/tanarok/Archivum/2025/osszesites.zip
+Dec 10 07:22:51 dc1 smbd_audit[4533]: kovacs|10.0.0.21|mkdir|ok|/srv/samba/tanarok/Munka/uj_mappa
+Dec 10 07:22:56 dc1 smbd_audit[5889]: kovacs|10.0.0.21|pread|ok|49838|/srv/samba/kozos/Kozos/iskolai_naptar.ods
+Dec 10 07:23:10 dc1 smbd_audit[6830]: kiss|10.0.0.24|opendir|ok|/srv/samba/kozos/Vizsgak/2026/feladatsor.docx
+Dec 10 07:23:31 dc1 smbd_audit[5462]: szabo|10.0.0.23|pwrite|ok|64494|/srv/samba/oktatas/Prezentaciok/samba_alapok.pptx
+Dec 10 07:23:53 dc1 smbd_audit[7661]: kiss|10.0.0.24|open|ok|rw|/srv/samba/tanarok/Diakok/osztalylista.xlsx
+Dec 10 07:24:10 dc1 smbd_audit[9344]: kovacs|10.0.0.21|opendir|ok|/srv/samba/kozos/Vizsgak/2026/feladatsor.docx
+Dec 10 07:24:35 dc1 smbd_audit[8572]: toth|10.0.0.25|close|ok|/srv/samba/kozos/Beosztas/december.xlsx
+Dec 10 07:24:46 dc1 smbd_audit[2692]: kiss|10.0.0.24|open|ok|r|/srv/samba/kozos/Diakok/osztalylista.xlsx
+Dec 10 07:24:53 dc1 smbd_audit[1529]: szabo|10.0.0.23|open|ok|rw|/srv/samba/kozos/Archivum/2025/osszesites.zip
+Dec 10 07:25:06 dc1 smbd_audit[5627]: kiss|10.0.0.24|pwrite|ok|14274|/srv/samba/oktatas/Kozos/iskolai_naptar.ods
+Dec 10 07:25:11 dc1 smbd_audit[9447]: szabo|10.0.0.23|open|ok|w|/srv/samba/kozos/Beosztas/december.xlsx
+Dec 10 07:25:19 dc1 smbd_audit[7500]: toth|10.0.0.25|opendir|ok|/srv/samba/tanarok/Diakok/osztalylista.xlsx
+Dec 10 07:25:20 dc1 smbd_audit[3284]: kiss|10.0.0.24|pread|ok|20960|/srv/samba/tanarok/Beosztas/december.xlsx
+Dec 10 07:25:36 dc1 smbd_audit[1202]: kovacs|10.0.0.21|rename|ok|/srv/samba/oktatas/Beosztas/december.xlsx|/srv/samba/oktatas/Beosztas/december.xlsx.bak
+Dec 10 07:25:44 dc1 smbd_audit[2986]: kovacs|10.0.0.21|rename|ok|/srv/samba/oktatas/Beosztas/december.xlsx|/srv/samba/oktatas/Beosztas/december.xlsx.bak
+Dec 10 07:25:48 dc1 smbd_audit[8692]: nagy|10.0.0.22|pread|ok|45212|/srv/samba/kozos/Vizsgak/2026/feladatsor.docx
+Dec 10 07:25:53 dc1 smbd_audit[5010]: kovacs|10.0.0.21|connect|ok|/srv/samba/tanarok/Dokumentumok/ertekezlet.docx
+Dec 10 07:26:14 dc1 smbd_audit[5325]: toth|10.0.0.25|rename|ok|/srv/samba/kozos/Prezentaciok/samba_alapok.pptx|/srv/samba/kozos/Prezentaciok/samba_alapok.pptx.bak
+Dec 10 07:26:18 dc1 smbd_audit[2352]: toth|10.0.0.25|pwrite|ok|7860|/srv/samba/tanarok/Kozos/iskolai_naptar.ods
+Dec 10 07:26:38 dc1 smbd_audit[1218]: szabo|10.0.0.23|open|ok|r|/srv/samba/tanarok/Diakok/osztalylista.xlsx
+Dec 10 07:26:47 dc1 smbd_audit[6383]: kovacs|10.0.0.21|rename|ok|/srv/samba/tanarok/Prezentaciok/samba_alapok.pptx|/srv/samba/tanarok/Prezentaciok/samba_alapok.pptx.bak
+Dec 10 07:27:01 dc1 smbd_audit[6236]: nagy|10.0.0.22|pread|ok|2430|/srv/samba/oktatas/Diakok/osztalylista.xlsx
+Dec 10 07:27:22 dc1 smbd_audit[8081]: kovacs|10.0.0.21|pread|ok|44713|/srv/samba/kozos/Diakok/osztalylista.xlsx
+Dec 10 07:27:34 dc1 smbd_audit[4915]: kovacs|10.0.0.21|pwrite|ok|61143|/srv/samba/oktatas/Diakok/osztalylista.xlsx
+Dec 10 07:27:56 dc1 smbd_audit[7693]: kiss|10.0.0.24|pwrite|ok|24256|/srv/samba/kozos/Archivum/2025/osszesites.zip
+Dec 10 07:27:59 dc1 smbd_audit[4562]: nagy|10.0.0.22|pwrite|ok|33599|/srv/samba/kozos/Prezentaciok/samba_alapok.pptx
+Dec 10 07:28:06 dc1 smbd_audit[4981]: kiss|10.0.0.24|close|ok|/srv/samba/kozos/Prezentaciok/samba_alapok.pptx
+Dec 10 07:28:16 dc1 smbd_audit[2985]: kiss|10.0.0.24|close|ok|/srv/samba/kozos/Prezentaciok/samba_alapok.pptx
+Dec 10 07:28:32 dc1 smbd_audit[8032]: toth|10.0.0.25|close|ok|/srv/samba/oktatas/Vizsgak/2026/feladatsor.docx
+Dec 10 07:28:34 dc1 smbd_audit[4688]: kovacs|10.0.0.21|mkdir|ok|/srv/samba/tanarok/Munka/uj_mappa
+Dec 10 07:28:36 dc1 smbd_audit[4216]: kovacs|10.0.0.21|pread|ok|47033|/srv/samba/tanarok/Vizsgak/2026/feladatsor.docx
+Dec 10 07:28:42 dc1 smbd_audit[6594]: kiss|10.0.0.24|pwrite|ok|5713|/srv/samba/oktatas/Archivum/2025/osszesites.zip
+Dec 10 07:29:04 dc1 smbd_audit[7403]: nagy|10.0.0.22|connect|ok|/srv/samba/kozos/Beosztas/december.xlsx
+Dec 10 07:29:05 dc1 smbd_audit[2481]: szabo|10.0.0.23|opendir|ok|/srv/samba/oktatas/Beosztas/december.xlsx
+Dec 10 07:29:09 dc1 smbd_audit[4598]: szabo|10.0.0.23|pread|ok|58522|/srv/samba/kozos/Archivum/2025/osszesites.zip
+Dec 10 07:29:23 dc1 smbd_audit[2637]: kiss|10.0.0.24|close|ok|/srv/samba/oktatas/Prezentaciok/samba_alapok.pptx
+Dec 10 07:29:41 dc1 smbd_audit[8512]: kovacs|10.0.0.21|opendir|ok|/srv/samba/tanarok/Beosztas/december.xlsx
+Dec 10 07:29:42 dc1 smbd_audit[7930]: nagy|10.0.0.22|pwrite|ok|31611|/srv/samba/oktatas/Archivum/2025/osszesites.zip
+Dec 10 07:29:44 dc1 smbd_audit[8803]: nagy|10.0.0.22|connect|ok|/srv/samba/tanarok/Kozos/iskolai_naptar.ods
+Dec 10 07:29:47 dc1 smbd_audit[6755]: kovacs|10.0.0.21|opendir|ok|/srv/samba/kozos/Prezentaciok/samba_alapok.pptx
+Dec 10 07:30:07 dc1 smbd_audit[1914]: szabo|10.0.0.23|rename|ok|/srv/samba/oktatas/Archivum/2025/osszesites.zip|/srv/samba/oktatas/Archivum/2025/osszesites.zip.bak
+Dec 10 07:30:17 dc1 smbd_audit[1261]: szabo|10.0.0.23|mkdir|ok|/srv/samba/tanarok/Munka/uj_mappa
+Dec 10 07:30:25 dc1 smbd_audit[2957]: toth|10.0.0.25|connect|ok|/srv/samba/tanarok/Tananyag/halozatok.pdf
+Dec 10 07:30:38 dc1 smbd_audit[5313]: kiss|10.0.0.24|rename|ok|/srv/samba/tanarok/Beosztas/december.xlsx|/srv/samba/tanarok/Beosztas/december.xlsx.bak
+Dec 10 07:30:44 dc1 smbd_audit[1342]: kiss|10.0.0.24|mkdir|ok|/srv/samba/oktatas/Munka/uj_mappa
+Dec 10 07:30:55 dc1 smbd_audit[8749]: szabo|10.0.0.23|pwrite|ok|21994|/srv/samba/tanarok/Vizsgak/2026/feladatsor.docx
+Dec 10 07:31:20 dc1 smbd_audit[3820]: szabo|10.0.0.23|pread|ok|26181|/srv/samba/tanarok/Tananyag/halozatok.pdf
+Dec 10 07:31:38 dc1 smbd_audit[6537]: nagy|10.0.0.22|pwrite|ok|32080|/srv/samba/oktatas/Tananyag/halozatok.pdf
+Dec 10 07:31:47 dc1 smbd_audit[2577]: nagy|10.0.0.22|rename|ok|/srv/samba/oktatas/Tananyag/halozatok.pdf|/srv/samba/oktatas/Tananyag/halozatok.pdf.bak
+Dec 10 07:32:02 dc1 smbd_audit[4037]: nagy|10.0.0.22|pread|ok|47027|/srv/samba/kozos/Kozos/iskolai_naptar.ods
+Dec 10 07:32:24 dc1 smbd_audit[5049]: nagy|10.0.0.22|pread|ok|58921|/srv/samba/kozos/Kozos/iskolai_naptar.ods
+Dec 10 07:32:34 dc1 smbd_audit[6013]: toth|10.0.0.25|close|ok|/srv/samba/tanarok/Tananyag/halozatok.pdf
+Dec 10 07:32:43 dc1 smbd_audit[4463]: szabo|10.0.0.23|open|ok|rw|/srv/samba/tanarok/Prezentaciok/samba_alapok.pptx
+Dec 10 07:32:53 dc1 smbd_audit[4284]: kiss|10.0.0.24|open|ok|r|/srv/samba/kozos/Vizsgak/2026/feladatsor.docx
+Dec 10 07:33:10 dc1 smbd_audit[9823]: szabo|10.0.0.23|open|ok|r|/srv/samba/kozos/Kozos/iskolai_naptar.ods
+Dec 10 07:33:12 dc1 smbd_audit[2876]: nagy|10.0.0.22|pwrite|ok|65455|/srv/samba/tanarok/Tananyag/halozatok.pdf
+Dec 10 07:33:24 dc1 smbd_audit[1861]: kovacs|10.0.0.21|close|ok|/srv/samba/oktatas/Diakok/osztalylista.xlsx
+Dec 10 07:33:44 dc1 smbd_audit[4381]: szabo|10.0.0.23|opendir|ok|/srv/samba/kozos/Tananyag/halozatok.pdf
+Dec 10 07:34:09 dc1 smbd_audit[1303]: kovacs|10.0.0.21|pread|ok|17547|/srv/samba/oktatas/Vizsgak/2026/feladatsor.docx
+Dec 10 07:34:20 dc1 smbd_audit[3516]: kovacs|10.0.0.21|open|ok|w|/srv/samba/tanarok/Archivum/2025/osszesites.zip
+Dec 10 07:34:44 dc1 smbd_audit[4533]: kovacs|10.0.0.21|connect|ok|/srv/samba/kozos/Prezentaciok/samba_alapok.pptx
+Dec 10 07:35:04 dc1 smbd_audit[6315]: kovacs|10.0.0.21|pwrite|ok|12645|/srv/samba/oktatas/Kozos/iskolai_naptar.ods
+Dec 10 07:35:22 dc1 smbd_audit[9121]: kovacs|10.0.0.21|close|ok|/srv/samba/kozos/Dokumentumok/ertekezlet.docx
+Dec 10 07:35:44 dc1 smbd_audit[3732]: kovacs|10.0.0.21|close|ok|/srv/samba/oktatas/Tananyag/halozatok.pdf
+Dec 10 07:35:58 dc1 smbd_audit[5841]: toth|10.0.0.25|open|ok|w|/srv/samba/kozos/Vizsgak/2026/feladatsor.docx
+Dec 10 07:36:10 dc1 smbd_audit[7984]: szabo|10.0.0.23|open|ok|rw|/srv/samba/oktatas/Dokumentumok/ertekezlet.docx
+Dec 10 07:36:34 dc1 smbd_audit[7835]: kiss|10.0.0.24|pwrite|ok|26118|/srv/samba/kozos/Archivum/2025/osszesites.zip
+Dec 10 07:36:48 dc1 smbd_audit[3060]: nagy|10.0.0.22|close|ok|/srv/samba/kozos/Kozos/iskolai_naptar.ods
+Dec 10 07:36:53 dc1 smbd_audit[1443]: kovacs|10.0.0.21|pread|ok|11164|/srv/samba/oktatas/Archivum/2025/osszesites.zip
+Dec 10 07:37:06 dc1 smbd_audit[2658]: kovacs|10.0.0.21|pwrite|ok|60136|/srv/samba/tanarok/Vizsgak/2026/feladatsor.docx
+Dec 10 07:37:11 dc1 smbd_audit[6900]: toth|10.0.0.25|pwrite|ok|11763|/srv/samba/tanarok/Archivum/2025/osszesites.zip
+Dec 10 07:37:15 dc1 smbd_audit[7487]: szabo|10.0.0.23|mkdir|ok|/srv/samba/kozos/Munka/uj_mappa
+Dec 10 07:37:17 dc1 smbd_audit[9109]: kiss|10.0.0.24|opendir|ok|/srv/samba/kozos/Prezentaciok/samba_alapok.pptx
+Dec 10 07:37:40 dc1 smbd_audit[3825]: szabo|10.0.0.23|opendir|ok|/srv/samba/kozos/Kozos/iskolai_naptar.ods
+Dec 10 07:37:56 dc1 smbd_audit[4197]: nagy|10.0.0.22|pwrite|ok|13364|/srv/samba/tanarok/Kozos/iskolai_naptar.ods
+Dec 10 07:38:02 dc1 smbd_audit[7484]: toth|10.0.0.25|open|ok|rw|/srv/samba/kozos/Dokumentumok/ertekezlet.docx
+Dec 10 07:38:09 dc1 smbd_audit[1873]: szabo|10.0.0.23|open|ok|rw|/srv/samba/kozos/Vizsgak/2026/feladatsor.docx
+Dec 10 07:38:13 dc1 smbd_audit[7587]: toth|10.0.0.25|pwrite|ok|21758|/srv/samba/tanarok/Dokumentumok/ertekezlet.docx
+Dec 10 07:38:32 dc1 smbd_audit[5283]: toth|10.0.0.25|pwrite|ok|20710|/srv/samba/oktatas/Prezentaciok/samba_alapok.pptx
+Dec 10 07:38:38 dc1 smbd_audit[1582]: kiss|10.0.0.24|pread|ok|29239|/srv/samba/oktatas/Archivum/2025/osszesites.zip
+Dec 10 07:39:03 dc1 smbd_audit[8708]: kovacs|10.0.0.21|pread|ok|29794|/srv/samba/tanarok/Beosztas/december.xlsx
+Dec 10 07:39:08 dc1 smbd_audit[7074]: nagy|10.0.0.22|opendir|ok|/srv/samba/oktatas/Kozos/iskolai_naptar.ods
+Dec 10 07:39:25 dc1 smbd_audit[9558]: kiss|10.0.0.24|close|ok|/srv/samba/oktatas/Tananyag/halozatok.pdf
+Dec 10 07:39:49 dc1 smbd_audit[6340]: kovacs|10.0.0.21|opendir|ok|/srv/samba/kozos/Vizsgak/2026/feladatsor.docx
+Dec 10 07:40:02 dc1 smbd_audit[3431]: toth|10.0.0.25|pwrite|ok|59158|/srv/samba/kozos/Dokumentumok/ertekezlet.docx
+Dec 10 07:40:18 dc1 smbd_audit[5916]: kovacs|10.0.0.21|opendir|ok|/srv/samba/kozos/Tananyag/halozatok.pdf
+Dec 10 07:40:30 dc1 smbd_audit[5332]: nagy|10.0.0.22|opendir|ok|/srv/samba/tanarok/Diakok/osztalylista.xlsx
+Dec 10 07:40:45 dc1 smbd_audit[3552]: nagy|10.0.0.22|close|ok|/srv/samba/oktatas/Prezentaciok/samba_alapok.pptx
+Dec 10 07:41:05 dc1 smbd_audit[9490]: szabo|10.0.0.23|open|ok|w|/srv/samba/tanarok/Beosztas/december.xlsx
+Dec 10 07:41:11 dc1 smbd_audit[7810]: nagy|10.0.0.22|connect|ok|/srv/samba/oktatas/Archivum/2025/osszesites.zip
+Dec 10 07:41:24 dc1 smbd_audit[3964]: nagy|10.0.0.22|pwrite|ok|59193|/srv/samba/tanarok/Prezentaciok/samba_alapok.pptx
+Dec 10 07:41:39 dc1 smbd_audit[9743]: szabo|10.0.0.23|pwrite|ok|24090|/srv/samba/kozos/Dokumentumok/ertekezlet.docx
+Dec 10 07:42:00 dc1 smbd_audit[7659]: toth|10.0.0.25|open|ok|rw|/srv/samba/tanarok/Tananyag/halozatok.pdf
+Dec 10 07:42:19 dc1 smbd_audit[3595]: szabo|10.0.0.23|rename|ok|/srv/samba/oktatas/Kozos/iskolai_naptar.ods|/srv/samba/oktatas/Kozos/iskolai_naptar.ods.bak
+Dec 10 07:42:39 dc1 smbd_audit[1991]: szabo|10.0.0.23|pread|ok|12095|/srv/samba/oktatas/Tananyag/halozatok.pdf
+Dec 10 07:43:01 dc1 smbd_audit[6322]: szabo|10.0.0.23|open|ok|rw|/srv/samba/tanarok/Prezentaciok/samba_alapok.pptx
+Dec 10 07:43:21 dc1 smbd_audit[8281]: kovacs|10.0.0.21|open|ok|w|/srv/samba/tanarok/Dokumentumok/ertekezlet.docx
+Dec 10 07:43:26 dc1 smbd_audit[9201]: kiss|10.0.0.24|close|ok|/srv/samba/tanarok/Archivum/2025/osszesites.zip
+Dec 10 07:43:27 dc1 smbd_audit[7015]: nagy|10.0.0.22|connect|ok|/srv/samba/tanarok/Dokumentumok/ertekezlet.docx
+Dec 10 07:43:46 dc1 smbd_audit[6134]: szabo|10.0.0.23|pread|ok|27593|/srv/samba/kozos/Archivum/2025/osszesites.zip
+Dec 10 07:43:52 dc1 smbd_audit[3407]: toth|10.0.0.25|open|ok|w|/srv/samba/kozos/Diakok/osztalylista.xlsx
+Dec 10 07:44:13 dc1 smbd_audit[3570]: kovacs|10.0.0.21|pread|ok|4684|/srv/samba/kozos/Vizsgak/2026/feladatsor.docx
+Dec 10 07:44:15 dc1 smbd_audit[6939]: szabo|10.0.0.23|rename|ok|/srv/samba/oktatas/Prezentaciok/samba_alapok.pptx|/srv/samba/oktatas/Prezentaciok/samba_alapok.pptx.bak
+Dec 10 07:44:39 dc1 smbd_audit[9274]: toth|10.0.0.25|pwrite|ok|34432|/srv/samba/tanarok/Beosztas/december.xlsx
+Dec 10 07:44:57 dc1 smbd_audit[1613]: nagy|10.0.0.22|connect|ok|/srv/samba/kozos/Dokumentumok/ertekezlet.docx
+Dec 10 07:45:22 dc1 smbd_audit[2918]: kiss|10.0.0.24|opendir|ok|/srv/samba/kozos/Diakok/osztalylista.xlsx
+Dec 10 07:45:29 dc1 smbd_audit[9691]: kovacs|10.0.0.21|opendir|ok|/srv/samba/tanarok/Diakok/osztalylista.xlsx
+Dec 10 07:45:35 dc1 smbd_audit[9532]: toth|10.0.0.25|close|ok|/srv/samba/tanarok/Kozos/iskolai_naptar.ods
+Dec 10 07:45:59 dc1 smbd_audit[9030]: szabo|10.0.0.23|pwrite|ok|58796|/srv/samba/kozos/Prezentaciok/samba_alapok.pptx
+Dec 10 07:46:23 dc1 smbd_audit[8822]: toth|10.0.0.25|close|ok|/srv/samba/kozos/Kozos/iskolai_naptar.ods
+Dec 10 07:46:27 dc1 smbd_audit[5483]: kovacs|10.0.0.21|opendir|ok|/srv/samba/tanarok/Beosztas/december.xlsx
+Dec 10 07:46:51 dc1 smbd_audit[5513]: nagy|10.0.0.22|opendir|ok|/srv/samba/tanarok/Dokumentumok/ertekezlet.docx
+Dec 10 07:47:08 dc1 smbd_audit[5546]: kovacs|10.0.0.21|pwrite|ok|60626|/srv/samba/oktatas/Kozos/iskolai_naptar.ods
+Dec 10 07:47:25 dc1 smbd_audit[1449]: szabo|10.0.0.23|opendir|ok|/srv/samba/tanarok/Diakok/osztalylista.xlsx
+Dec 10 07:47:32 dc1 smbd_audit[3808]: nagy|10.0.0.22|close|ok|/srv/samba/oktatas/Diakok/osztalylista.xlsx
+Dec 10 07:47:45 dc1 smbd_audit[8892]: szabo|10.0.0.23|open|ok|r|/srv/samba/kozos/Kozos/iskolai_naptar.ods
+Dec 10 07:47:59 dc1 smbd_audit[5031]: kiss|10.0.0.24|close|ok|/srv/samba/tanarok/Dokumentumok/ertekezlet.docx
+Dec 10 07:48:02 dc1 smbd_audit[4010]: toth|10.0.0.25|open|ok|rw|/srv/samba/oktatas/Diakok/osztalylista.xlsx
+Dec 10 07:48:22 dc1 smbd_audit[3851]: nagy|10.0.0.22|opendir|ok|/srv/samba/kozos/Dokumentumok/ertekezlet.docx
+Dec 10 07:48:27 dc1 smbd_audit[1898]: szabo|10.0.0.23|connect|ok|/srv/samba/kozos/Dokumentumok/ertekezlet.docx
+Dec 10 07:48:46 dc1 smbd_audit[7154]: kovacs|10.0.0.21|opendir|ok|/srv/samba/tanarok/Dokumentumok/ertekezlet.docx
+Dec 10 07:49:11 dc1 smbd_audit[7488]: nagy|10.0.0.22|close|ok|/srv/samba/tanarok/Tananyag/halozatok.pdf
+Dec 10 07:49:13 dc1 smbd_audit[2633]: kovacs|10.0.0.21|open|ok|r|/srv/samba/kozos/Diakok/osztalylista.xlsx
+Dec 10 07:49:38 dc1 smbd_audit[4558]: szabo|10.0.0.23|opendir|ok|/srv/samba/oktatas/Tananyag/halozatok.pdf
+Dec 10 07:49:50 dc1 smbd_audit[5405]: szabo|10.0.0.23|pread|ok|1882|/srv/samba/oktatas/Archivum/2025/osszesites.zip
+Dec 10 07:50:15 dc1 smbd_audit[9453]: szabo|10.0.0.23|mkdir|ok|/srv/samba/kozos/Munka/uj_mappa
+Dec 10 07:50:16 dc1 smbd_audit[8350]: kiss|10.0.0.24|close|ok|/srv/samba/oktatas/Dokumentumok/ertekezlet.docx
+Dec 10 07:50:34 dc1 smbd_audit[4748]: toth|10.0.0.25|pread|ok|3665|/srv/samba/kozos/Archivum/2025/osszesites.zip
+Dec 10 07:50:35 dc1 smbd_audit[9777]: kovacs|10.0.0.21|opendir|ok|/srv/samba/tanarok/Prezentaciok/samba_alapok.pptx
+Dec 10 07:50:51 dc1 smbd_audit[2767]: nagy|10.0.0.22|connect|ok|/srv/samba/oktatas/Dokumentumok/ertekezlet.docx
+Dec 10 07:51:10 dc1 smbd_audit[6888]: kiss|10.0.0.24|rename|ok|/srv/samba/tanarok/Vizsgak/2026/feladatsor.docx|/srv/samba/tanarok/Vizsgak/2026/feladatsor.docx.bak
+Dec 10 07:51:33 dc1 smbd_audit[4993]: toth|10.0.0.25|open|ok|r|/srv/samba/oktatas/Vizsgak/2026/feladatsor.docx
+Dec 10 07:51:58 dc1 smbd_audit[2525]: kiss|10.0.0.24|mkdir|ok|/srv/samba/kozos/Munka/uj_mappa
+Dec 10 07:52:02 dc1 smbd_audit[7774]: kiss|10.0.0.24|pwrite|ok|23817|/srv/samba/tanarok/Tananyag/halozatok.pdf
+Dec 10 07:52:03 dc1 smbd_audit[7294]: kiss|10.0.0.24|pread|ok|42839|/srv/samba/tanarok/Tananyag/halozatok.pdf
+Dec 10 07:52:20 dc1 smbd_audit[4003]: nagy|10.0.0.22|pread|ok|36224|/srv/samba/oktatas/Prezentaciok/samba_alapok.pptx
+Dec 10 07:52:25 dc1 smbd_audit[1755]: kiss|10.0.0.24|mkdir|ok|/srv/samba/tanarok/Munka/uj_mappa
+Dec 10 07:52:40 dc1 smbd_audit[6497]: szabo|10.0.0.23|pread|ok|57397|/srv/samba/tanarok/Archivum/2025/osszesites.zip
+Dec 10 07:52:59 dc1 smbd_audit[4985]: nagy|10.0.0.22|pwrite|ok|17368|/srv/samba/oktatas/Beosztas/december.xlsx
+Dec 10 07:53:07 dc1 smbd_audit[9518]: nagy|10.0.0.22|pwrite|ok|46162|/srv/samba/oktatas/Beosztas/december.xlsx
+Dec 10 07:53:27 dc1 smbd_audit[3732]: nagy|10.0.0.22|pwrite|ok|54679|/srv/samba/oktatas/Prezentaciok/samba_alapok.pptx
+Dec 10 07:53:33 dc1 smbd_audit[5070]: nagy|10.0.0.22|pwrite|ok|23359|/srv/samba/kozos/Archivum/2025/osszesites.zip
+Dec 10 07:53:57 dc1 smbd_audit[2867]: szabo|10.0.0.23|rename|ok|/srv/samba/kozos/Prezentaciok/samba_alapok.pptx|/srv/samba/kozos/Prezentaciok/samba_alapok.pptx.bak
+Dec 10 07:54:02 dc1 smbd_audit[3630]: nagy|10.0.0.22|opendir|ok|/srv/samba/tanarok/Tananyag/halozatok.pdf
+Dec 10 07:54:06 dc1 smbd_audit[2950]: szabo|10.0.0.23|pread|ok|13369|/srv/samba/tanarok/Prezentaciok/samba_alapok.pptx
+Dec 10 07:54:19 dc1 smbd_audit[8352]: szabo|10.0.0.23|pread|ok|1338|/srv/samba/kozos/Kozos/iskolai_naptar.ods
+Dec 10 07:54:28 dc1 smbd_audit[7830]: nagy|10.0.0.22|pread|ok|9805|/srv/samba/tanarok/Prezentaciok/samba_alapok.pptx
+Dec 10 07:54:42 dc1 smbd_audit[8100]: kovacs|10.0.0.21|close|ok|/srv/samba/tanarok/Diakok/osztalylista.xlsx
+Dec 10 07:54:46 dc1 smbd_audit[8636]: nagy|10.0.0.22|pwrite|ok|42555|/srv/samba/tanarok/Diakok/osztalylista.xlsx
+Dec 10 07:55:00 dc1 smbd_audit[5171]: kiss|10.0.0.24|pwrite|ok|6925|/srv/samba/oktatas/Prezentaciok/samba_alapok.pptx
+Dec 10 07:55:16 dc1 smbd_audit[8657]: kiss|10.0.0.24|open|ok|w|/srv/samba/tanarok/Vizsgak/2026/feladatsor.docx
+Dec 10 07:55:22 dc1 smbd_audit[6574]: kovacs|10.0.0.21|pread|ok|43838|/srv/samba/tanarok/Kozos/iskolai_naptar.ods
+Dec 10 07:55:26 dc1 smbd_audit[1824]: kovacs|10.0.0.21|close|ok|/srv/samba/oktatas/Beosztas/december.xlsx
+Dec 10 07:55:33 dc1 smbd_audit[9706]: szabo|10.0.0.23|opendir|ok|/srv/samba/tanarok/Diakok/osztalylista.xlsx
+Dec 10 07:55:49 dc1 smbd_audit[9591]: szabo|10.0.0.23|pread|ok|47520|/srv/samba/kozos/Beosztas/december.xlsx
+Dec 10 07:56:13 dc1 smbd_audit[8686]: kovacs|10.0.0.21|pread|ok|27404|/srv/samba/tanarok/Archivum/2025/osszesites.zip
+Dec 10 07:56:37 dc1 smbd_audit[7024]: nagy|10.0.0.22|open|ok|r|/srv/samba/tanarok/Vizsgak/2026/feladatsor.docx
+Dec 10 07:56:38 dc1 smbd_audit[2431]: kovacs|10.0.0.21|open|ok|r|/srv/samba/oktatas/Prezentaciok/samba_alapok.pptx
+Dec 10 07:56:46 dc1 smbd_audit[6172]: kiss|10.0.0.24|pwrite|ok|7672|/srv/samba/oktatas/Archivum/2025/osszesites.zip
+Dec 10 07:56:59 dc1 smbd_audit[8771]: kiss|10.0.0.24|rename|ok|/srv/samba/tanarok/Diakok/osztalylista.xlsx|/srv/samba/tanarok/Diakok/osztalylista.xlsx.bak
+Dec 10 07:57:02 dc1 smbd_audit[4364]: nagy|10.0.0.22|mkdir|ok|/srv/samba/kozos/Munka/uj_mappa
+Dec 10 07:57:07 dc1 smbd_audit[6985]: kiss|10.0.0.24|close|ok|/srv/samba/tanarok/Diakok/osztalylista.xlsx
+Dec 10 07:57:12 dc1 smbd_audit[8890]: kiss|10.0.0.24|pwrite|ok|43084|/srv/samba/oktatas/Prezentaciok/samba_alapok.pptx
+Dec 10 07:57:21 dc1 smbd_audit[8181]: szabo|10.0.0.23|pwrite|ok|45564|/srv/samba/kozos/Prezentaciok/samba_alapok.pptx
+Dec 10 07:57:30 dc1 smbd_audit[7065]: nagy|10.0.0.22|close|ok|/srv/samba/oktatas/Dokumentumok/ertekezlet.docx
+Dec 10 07:57:44 dc1 smbd_audit[2599]: nagy|10.0.0.22|open|ok|w|/srv/samba/tanarok/Prezentaciok/samba_alapok.pptx
+Dec 10 07:57:46 dc1 smbd_audit[2597]: szabo|10.0.0.23|close|ok|/srv/samba/kozos/Prezentaciok/samba_alapok.pptx
+Dec 10 07:58:07 dc1 smbd_audit[1445]: toth|10.0.0.25|pread|ok|23131|/srv/samba/oktatas/Vizsgak/2026/feladatsor.docx
+Dec 10 07:58:27 dc1 smbd_audit[2863]: kovacs|10.0.0.21|pwrite|ok|16897|/srv/samba/kozos/Tananyag/halozatok.pdf
+Dec 10 07:58:42 dc1 smbd_audit[6876]: toth|10.0.0.25|opendir|ok|/srv/samba/kozos/Diakok/osztalylista.xlsx
+Dec 10 07:58:48 dc1 smbd_audit[2681]: nagy|10.0.0.22|close|ok|/srv/samba/kozos/Kozos/iskolai_naptar.ods
+Dec 10 07:59:11 dc1 smbd_audit[4691]: toth|10.0.0.25|opendir|ok|/srv/samba/tanarok/Prezentaciok/samba_alapok.pptx
+Dec 10 07:59:29 dc1 smbd_audit[3140]: toth|10.0.0.25|pwrite|ok|8178|/srv/samba/kozos/Beosztas/december.xlsx
+Dec 10 07:59:45 dc1 smbd_audit[9278]: szabo|10.0.0.23|close|ok|/srv/samba/oktatas/Diakok/osztalylista.xlsx
+Dec 10 08:00:08 dc1 smbd_audit[9250]: toth|10.0.0.25|pread|ok|9976|/srv/samba/kozos/Beosztas/december.xlsx
+Dec 10 08:00:32 dc1 smbd_audit[1308]: nagy|10.0.0.22|pread|ok|57061|/srv/samba/oktatas/Vizsgak/2026/feladatsor.docx
+Dec 10 08:00:54 dc1 smbd_audit[6063]: nagy|10.0.0.22|pwrite|ok|33123|/srv/samba/oktatas/Beosztas/december.xlsx
+Dec 10 08:01:16 dc1 smbd_audit[2435]: kiss|10.0.0.24|pread|ok|63466|/srv/samba/oktatas/Kozos/iskolai_naptar.ods
+Dec 10 08:01:17 dc1 smbd_audit[1951]: nagy|10.0.0.22|pwrite|ok|2381|/srv/samba/tanarok/Archivum/2025/osszesites.zip
+Dec 10 08:01:22 dc1 smbd_audit[1755]: szabo|10.0.0.23|pread|ok|59334|/srv/samba/kozos/Beosztas/december.xlsx
+Dec 10 08:01:26 dc1 smbd_audit[7199]: nagy|10.0.0.22|pwrite|ok|22702|/srv/samba/tanarok/Kozos/iskolai_naptar.ods
+Dec 10 08:01:40 dc1 smbd_audit[5321]: szabo|10.0.0.23|open|ok|w|/srv/samba/oktatas/Diakok/osztalylista.xlsx
+Dec 10 08:01:53 dc1 smbd_audit[6667]: toth|10.0.0.25|open|ok|w|/srv/samba/kozos/Prezentaciok/samba_alapok.pptx
+Dec 10 08:02:14 dc1 smbd_audit[9264]: toth|10.0.0.25|rename|ok|/srv/samba/oktatas/Archivum/2025/osszesites.zip|/srv/samba/oktatas/Archivum/2025/osszesites.zip.bak
+Dec 10 08:02:19 dc1 smbd_audit[2634]: kovacs|10.0.0.21|open|ok|w|/srv/samba/oktatas/Diakok/osztalylista.xlsx
+Dec 10 08:02:32 dc1 smbd_audit[6121]: kovacs|10.0.0.21|pread|ok|3769|/srv/samba/oktatas/Kozos/iskolai_naptar.ods
+Dec 10 08:02:48 dc1 smbd_audit[2185]: kovacs|10.0.0.21|opendir|ok|/srv/samba/kozos/Dokumentumok/ertekezlet.docx
+Dec 10 08:03:10 dc1 smbd_audit[2559]: toth|10.0.0.25|pwrite|ok|41590|/srv/samba/tanarok/Kozos/iskolai_naptar.ods
+Dec 10 08:03:14 dc1 smbd_audit[4170]: nagy|10.0.0.22|pwrite|ok|11908|/srv/samba/kozos/Beosztas/december.xlsx
+Dec 10 08:03:35 dc1 smbd_audit[1419]: kovacs|10.0.0.21|mkdir|ok|/srv/samba/oktatas/Munka/uj_mappa
+Dec 10 08:03:45 dc1 smbd_audit[4227]: szabo|10.0.0.23|pread|ok|17420|/srv/samba/kozos/Prezentaciok/samba_alapok.pptx
+Dec 10 08:04:04 dc1 smbd_audit[2094]: kiss|10.0.0.24|connect|ok|/srv/samba/kozos/Archivum/2025/osszesites.zip
+Dec 10 08:04:29 dc1 smbd_audit[8098]: kiss|10.0.0.24|close|ok|/srv/samba/tanarok/Dokumentumok/ertekezlet.docx
+Dec 10 08:04:51 dc1 smbd_audit[7542]: toth|10.0.0.25|pread|ok|1438|/srv/samba/tanarok/Kozos/iskolai_naptar.ods
+Dec 10 08:05:09 dc1 smbd_audit[2871]: toth|10.0.0.25|pread|ok|27540|/srv/samba/tanarok/Vizsgak/2026/feladatsor.docx
+Dec 10 08:05:30 dc1 smbd_audit[1454]: kovacs|10.0.0.21|open|ok|r|/srv/samba/tanarok/Beosztas/december.xlsx
+Dec 10 08:05:33 dc1 smbd_audit[4775]: kiss|10.0.0.24|pwrite|ok|8485|/srv/samba/kozos/Dokumentumok/ertekezlet.docx
+Dec 10 08:05:57 dc1 smbd_audit[5169]: kovacs|10.0.0.21|connect|ok|/srv/samba/kozos/Beosztas/december.xlsx
+Dec 10 08:06:09 dc1 smbd_audit[3572]: kiss|10.0.0.24|mkdir|ok|/srv/samba/tanarok/Munka/uj_mappa
+Dec 10 08:06:18 dc1 smbd_audit[2062]: kovacs|10.0.0.21|pread|ok|61614|/srv/samba/oktatas/Beosztas/december.xlsx
+Dec 10 08:06:31 dc1 smbd_audit[6296]: kovacs|10.0.0.21|open|fail (Permission denied)|r|/srv/samba/tanarok/Berszamfejtes/2026.xlsx
+Dec 10 08:06:42 dc1 smbd_audit[7222]: szabo|10.0.0.23|rename|fail (Permission denied)|r|/srv/samba/tanarok/Titkos/korlatozott.docx
+Dec 10 08:06:47 dc1 smbd_audit[3112]: toth|10.0.0.25|rename|fail (Permission denied)|r|/srv/samba/vezetes/Titkos/korlatozott.docx
+Dec 10 08:07:12 dc1 smbd_audit[8617]: szabo|10.0.0.23|unlink|fail (No such file or directory)|r|/srv/samba/tanarok/Titkos/korlatozott.docx
+Dec 10 08:07:32 dc1 smbd_audit[6640]: szabo|10.0.0.23|unlink|fail (Permission denied)|r|/srv/samba/vezetes/Vezetoseg/koltsegvetes.xlsx
+Dec 10 08:07:51 dc1 smbd_audit[8221]: toth|10.0.0.25|rename|fail (No such file or directory)|r|/srv/samba/tanarok/Szemelyes/munkaido.xlsx
+Dec 10 08:08:11 dc1 smbd_audit[5039]: nagy|10.0.0.22|rename|fail (No such file or directory)|r|/srv/samba/vezetes/Titkos/korlatozott.docx
+Dec 10 08:08:20 dc1 smbd_audit[8122]: kiss|10.0.0.24|unlink|fail (No such file or directory)|r|/srv/samba/vezetes/Berszamfejtes/2026.xlsx
+Dec 10 08:08:29 dc1 smbd_audit[9391]: nagy|10.0.0.22|open|fail (Permission denied)|r|/srv/samba/tanarok/Vezetoseg/koltsegvetes.xlsx
+Dec 10 08:08:54 dc1 smbd_audit[5034]: szabo|10.0.0.23|unlink|fail (Permission denied)|r|/srv/samba/tanarok/Titkos/korlatozott.docx
+Dec 10 08:09:03 dc1 smbd_audit[1353]: szabo|10.0.0.23|unlink|fail (Permission denied)|r|/srv/samba/tanarok/Titkos/korlatozott.docx
+Dec 10 08:09:28 dc1 smbd_audit[2226]: kiss|10.0.0.24|rename|fail (No such file or directory)|r|/srv/samba/vezetes/Berszamfejtes/2026.xlsx
+Dec 10 08:09:44 dc1 smbd_audit[9493]: nagy|10.0.0.22|rename|fail (No such file or directory)|r|/srv/samba/vezetes/Vezetoseg/koltsegvetes.xlsx
+Dec 10 08:09:47 dc1 smbd_audit[4160]: toth|10.0.0.25|open|fail (Permission denied)|r|/srv/samba/tanarok/Szemelyes/munkaido.xlsx
+Dec 10 08:09:55 dc1 smbd_audit[1930]: szabo|10.0.0.23|unlink|fail (Permission denied)|r|/srv/samba/vezetes/Vezetoseg/koltsegvetes.xlsx
+Dec 10 08:09:58 dc1 smbd_audit[3758]: kiss|10.0.0.24|unlink|fail (No such file or directory)|r|/srv/samba/vezetes/Berszamfejtes/2026.xlsx
+Dec 10 08:10:02 dc1 smbd_audit[1750]: szabo|10.0.0.23|unlink|fail (Permission denied)|r|/srv/samba/tanarok/Vezetoseg/koltsegvetes.xlsx
+Dec 10 08:10:16 dc1 smbd_audit[2791]: nagy|10.0.0.22|unlink|fail (No such file or directory)|r|/srv/samba/vezetes/Szemelyes/munkaido.xlsx
+Dec 10 08:10:23 dc1 smbd_audit[4161]: kiss|10.0.0.24|open|fail (No such file or directory)|r|/srv/samba/tanarok/Vezetoseg/koltsegvetes.xlsx
+Dec 10 08:10:41 dc1 smbd_audit[7256]: kiss|10.0.0.24|open|fail (Permission denied)|r|/srv/samba/tanarok/Berszamfejtes/2026.xlsx
+Dec 10 08:10:45 dc1 smbd_audit[2673]: kiss|10.0.0.24|rename|fail (No such file or directory)|r|/srv/samba/vezetes/Berszamfejtes/2026.xlsx
+Dec 10 08:11:07 dc1 smbd_audit[9498]: szabo|10.0.0.23|rename|fail (Permission denied)|r|/srv/samba/vezetes/Szemelyes/munkaido.xlsx
+Dec 10 08:11:15 dc1 smbd_audit[4832]: kiss|10.0.0.24|open|fail (No such file or directory)|r|/srv/samba/tanarok/Titkos/korlatozott.docx
+Dec 10 08:11:33 dc1 smbd_audit[1655]: nagy|10.0.0.22|unlink|fail (Permission denied)|r|/srv/samba/tanarok/Vezetoseg/koltsegvetes.xlsx
+Dec 10 08:11:38 dc1 smbd_audit[6404]: kovacs|10.0.0.21|open|fail (Permission denied)|r|/srv/samba/vezetes/Titkos/korlatozott.docx
+Dec 10 08:12:03 dc1 smbd_audit[2927]: kovacs|10.0.0.21|rename|fail (No such file or directory)|r|/srv/samba/tanarok/Vezetoseg/koltsegvetes.xlsx
+Dec 10 08:12:07 dc1 smbd_audit[7343]: kiss|10.0.0.24|unlink|fail (No such file or directory)|r|/srv/samba/vezetes/Vezetoseg/koltsegvetes.xlsx
+Dec 10 08:12:12 dc1 smbd_audit[1406]: kiss|10.0.0.24|unlink|fail (Permission denied)|r|/srv/samba/vezetes/Szemelyes/munkaido.xlsx
+Dec 10 08:12:15 dc1 smbd_audit[7312]: kiss|10.0.0.24|open|fail (Permission denied)|r|/srv/samba/tanarok/Berszamfejtes/2026.xlsx
+Dec 10 08:12:36 dc1 smbd_audit[2431]: nagy|10.0.0.22|unlink|fail (Permission denied)|r|/srv/samba/vezetes/Berszamfejtes/2026.xlsx
+Dec 10 08:12:40 dc1 smbd_audit[7197]: kiss|10.0.0.24|open|fail (No such file or directory)|r|/srv/samba/vezetes/Vezetoseg/koltsegvetes.xlsx
+Dec 10 08:12:46 dc1 smbd_audit[8595]: nagy|10.0.0.22|rename|fail (Permission denied)|r|/srv/samba/vezetes/Szemelyes/munkaido.xlsx
+Dec 10 08:13:00 dc1 smbd_audit[7946]: toth|10.0.0.25|open|fail (No such file or directory)|r|/srv/samba/tanarok/Titkos/korlatozott.docx
+Dec 10 08:13:11 dc1 smbd_audit[3949]: nagy|10.0.0.22|unlink|fail (No such file or directory)|r|/srv/samba/tanarok/Berszamfejtes/2026.xlsx
+Dec 10 08:13:27 dc1 smbd_audit[3070]: szabo|10.0.0.23|unlink|fail (No such file or directory)|r|/srv/samba/vezetes/Berszamfejtes/2026.xlsx
+Dec 10 08:13:29 dc1 smbd_audit[4659]: unknown|10.0.0.99|opendir|fail (Permission denied)|/srv/samba/oktatas/Diakok
+Dec 10 08:13:33 dc1 smbd_audit[5423]: unknown|10.0.0.99|opendir|fail (Permission denied)|/srv/samba/vezetes/Szemelyes
+Dec 10 08:13:47 dc1 smbd_audit[5484]: unknown|10.0.0.99|opendir|fail (Permission denied)|/srv/samba/oktatas/Szemelyes
+Dec 10 08:13:51 dc1 smbd_audit[7592]: unknown|10.0.0.99|opendir|fail (Permission denied)|/srv/samba/oktatas/Berszamfejtes
+Dec 10 08:13:57 dc1 smbd_audit[2141]: unknown|10.0.0.99|opendir|fail (Permission denied)|/srv/samba/tanarok/Vizsgak
+Dec 10 08:14:18 dc1 smbd_audit[1462]: unknown|10.0.0.99|opendir|fail (Permission denied)|/srv/samba/tanarok/Berszamfejtes
+Dec 10 08:14:29 dc1 smbd_audit[9568]: unknown|10.0.0.99|opendir|fail (Permission denied)|/srv/samba/vezetes/Diakok
+Dec 10 08:14:30 dc1 smbd_audit[9827]: unknown|10.0.0.99|opendir|fail (Permission denied)|/srv/samba/oktatas/Vizsgak
+Dec 10 08:14:42 dc1 smbd_audit[8331]: unknown|10.0.0.99|opendir|fail (Permission denied)|/srv/samba/tanarok/Berszamfejtes
+Dec 10 08:14:49 dc1 smbd_audit[5735]: unknown|10.0.0.99|opendir|fail (Permission denied)|/srv/samba/kozos/Vizsgak
+Dec 10 08:14:55 dc1 smbd_audit[9746]: unknown|10.0.0.99|opendir|fail (Permission denied)|/srv/samba/oktatas/Berszamfejtes
+Dec 10 08:15:02 dc1 smbd_audit[2498]: unknown|10.0.0.99|opendir|fail (Permission denied)|/srv/samba/oktatas/Berszamfejtes
+Dec 10 08:15:26 dc1 smbd_audit[9317]: unknown|10.0.0.99|opendir|fail (Permission denied)|/srv/samba/kozos/Diakok
+Dec 10 08:15:33 dc1 smbd_audit[3445]: unknown|10.0.0.99|opendir|fail (Permission denied)|/srv/samba/tanarok/Berszamfejtes
+Dec 10 08:15:43 dc1 smbd_audit[4514]: unknown|10.0.0.99|opendir|fail (Permission denied)|/srv/samba/oktatas/Diakok
+Dec 10 08:16:06 dc1 smbd_audit[9712]: unknown|10.0.0.99|opendir|fail (Permission denied)|/srv/samba/kozos/Vezetoseg
+Dec 10 08:16:23 dc1 smbd_audit[6895]: unknown|10.0.0.99|opendir|fail (Permission denied)|/srv/samba/vezetes/Vezetoseg
+Dec 10 08:16:44 dc1 smbd_audit[9277]: unknown|10.0.0.99|opendir|fail (Permission denied)|/srv/samba/tanarok/Szemelyes
+Dec 10 08:16:58 dc1 smbd_audit[9008]: unknown|10.0.0.99|opendir|fail (Permission denied)|/srv/samba/kozos/Vezetoseg
+Dec 10 08:17:06 dc1 smbd_audit[4248]: unknown|10.0.0.99|opendir|fail (Permission denied)|/srv/samba/oktatas/Szemelyes
+Dec 10 08:17:12 dc1 smbd_audit[7281]: unknown|10.0.0.99|opendir|fail (Permission denied)|/srv/samba/tanarok/Vezetoseg
+Dec 10 08:17:29 dc1 smbd_audit[8503]: unknown|10.0.0.99|opendir|fail (Permission denied)|/srv/samba/kozos/Szemelyes
+Dec 10 08:17:41 dc1 smbd_audit[5209]: unknown|10.0.0.99|opendir|fail (Permission denied)|/srv/samba/kozos/Vezetoseg
+Dec 10 08:18:00 dc1 smbd_audit[2202]: unknown|10.0.0.99|opendir|fail (Permission denied)|/srv/samba/tanarok/Vizsgak
+Dec 10 08:18:24 dc1 smbd_audit[9306]: unknown|10.0.0.99|opendir|fail (Permission denied)|/srv/samba/tanarok/Vezetoseg
+Dec 10 08:18:25 dc1 smbd_audit[9891]: unknown|10.0.0.99|opendir|fail (Permission denied)|/srv/samba/vezetes/Diakok
+Dec 10 08:18:33 dc1 smbd_audit[2651]: unknown|10.0.0.99|opendir|fail (Permission denied)|/srv/samba/oktatas/Vezetoseg
+Dec 10 08:18:39 dc1 smbd_audit[3950]: unknown|10.0.0.99|opendir|fail (Permission denied)|/srv/samba/oktatas/Diakok
+Dec 10 08:18:48 dc1 smbd_audit[1692]: unknown|10.0.0.99|opendir|fail (Permission denied)|/srv/samba/kozos/Szemelyes
+Dec 10 08:19:11 dc1 smbd_audit[4396]: unknown|10.0.0.99|opendir|fail (Permission denied)|/srv/samba/kozos/Vezetoseg
+Dec 10 08:19:31 dc1 smbd_audit[8801]: kovacs|10.0.0.77|rename|ok|/srv/samba/oktatas/Dokumentumok/ertekezlet.docx|/srv/samba/oktatas/Dokumentumok/ertekezlet.docx.locked
+Dec 10 08:19:39 dc1 smbd_audit[8477]: kovacs|10.0.0.77|pwrite|ok|72635|/srv/samba/oktatas/Dokumentumok/ertekezlet.docx.locked
+Dec 10 08:19:43 dc1 smbd_audit[4132]: kovacs|10.0.0.77|rename|ok|/srv/samba/kozos/Archivum/2025/osszesites.zip|/srv/samba/kozos/Archivum/2025/osszesites.zip.locked
+Dec 10 08:19:52 dc1 smbd_audit[3216]: kovacs|10.0.0.77|pwrite|ok|10016|/srv/samba/kozos/Archivum/2025/osszesites.zip.locked
+Dec 10 08:20:11 dc1 smbd_audit[9404]: kovacs|10.0.0.77|rename|ok|/srv/samba/oktatas/Beosztas/december.xlsx|/srv/samba/oktatas/Beosztas/december.xlsx.locked
+Dec 10 08:20:20 dc1 smbd_audit[3002]: kovacs|10.0.0.77|pwrite|ok|103908|/srv/samba/oktatas/Beosztas/december.xlsx.locked
+Dec 10 08:20:33 dc1 smbd_audit[3443]: kovacs|10.0.0.77|rename|ok|/srv/samba/kozos/Tananyag/halozatok.pdf|/srv/samba/kozos/Tananyag/halozatok.pdf.locked
+Dec 10 08:20:52 dc1 smbd_audit[4926]: kovacs|10.0.0.77|pwrite|ok|75084|/srv/samba/kozos/Tananyag/halozatok.pdf.locked
+Dec 10 08:21:14 dc1 smbd_audit[8770]: kovacs|10.0.0.77|rename|ok|/srv/samba/kozos/Vizsgak/2026/feladatsor.docx|/srv/samba/kozos/Vizsgak/2026/feladatsor.docx.locked
+Dec 10 08:21:27 dc1 smbd_audit[3892]: kovacs|10.0.0.77|pwrite|ok|101951|/srv/samba/kozos/Vizsgak/2026/feladatsor.docx.locked
+Dec 10 08:21:50 dc1 smbd_audit[8089]: kovacs|10.0.0.77|rename|ok|/srv/samba/kozos/Kozos/iskolai_naptar.ods|/srv/samba/kozos/Kozos/iskolai_naptar.ods.locked
+Dec 10 08:22:10 dc1 smbd_audit[9811]: kovacs|10.0.0.77|pwrite|ok|82351|/srv/samba/kozos/Kozos/iskolai_naptar.ods.locked
+Dec 10 08:22:12 dc1 smbd_audit[7151]: kovacs|10.0.0.77|rename|ok|/srv/samba/kozos/Kozos/iskolai_naptar.ods|/srv/samba/kozos/Kozos/iskolai_naptar.ods.locked
+Dec 10 08:22:25 dc1 smbd_audit[5138]: kovacs|10.0.0.77|pwrite|ok|48470|/srv/samba/kozos/Kozos/iskolai_naptar.ods.locked
+Dec 10 08:22:44 dc1 smbd_audit[6453]: kovacs|10.0.0.77|rename|ok|/srv/samba/oktatas/Kozos/iskolai_naptar.ods|/srv/samba/oktatas/Kozos/iskolai_naptar.ods.locked
+Dec 10 08:22:57 dc1 smbd_audit[2077]: kovacs|10.0.0.77|pwrite|ok|110925|/srv/samba/oktatas/Kozos/iskolai_naptar.ods.locked
+Dec 10 08:23:19 dc1 smbd_audit[6990]: kovacs|10.0.0.77|rename|ok|/srv/samba/oktatas/Vizsgak/2026/feladatsor.docx|/srv/samba/oktatas/Vizsgak/2026/feladatsor.docx.locked
+Dec 10 08:23:33 dc1 smbd_audit[1389]: kovacs|10.0.0.77|pwrite|ok|36770|/srv/samba/oktatas/Vizsgak/2026/feladatsor.docx.locked
+Dec 10 08:23:50 dc1 smbd_audit[4271]: kovacs|10.0.0.77|rename|ok|/srv/samba/oktatas/Tananyag/halozatok.pdf|/srv/samba/oktatas/Tananyag/halozatok.pdf.locked
+Dec 10 08:24:01 dc1 smbd_audit[8294]: kovacs|10.0.0.77|pwrite|ok|13174|/srv/samba/oktatas/Tananyag/halozatok.pdf.locked
+Dec 10 08:24:09 dc1 smbd_audit[3484]: kovacs|10.0.0.77|rename|ok|/srv/samba/kozos/Dokumentumok/ertekezlet.docx|/srv/samba/kozos/Dokumentumok/ertekezlet.docx.locked
+Dec 10 08:24:22 dc1 smbd_audit[8633]: kovacs|10.0.0.77|pwrite|ok|59241|/srv/samba/kozos/Dokumentumok/ertekezlet.docx.locked
+Dec 10 08:24:24 dc1 smbd_audit[1763]: kovacs|10.0.0.77|rename|ok|/srv/samba/tanarok/Dokumentumok/ertekezlet.docx|/srv/samba/tanarok/Dokumentumok/ertekezlet.docx.locked
+Dec 10 08:24:45 dc1 smbd_audit[5554]: kovacs|10.0.0.77|pwrite|ok|117552|/srv/samba/tanarok/Dokumentumok/ertekezlet.docx.locked
+Dec 10 08:25:06 dc1 smbd_audit[1786]: kovacs|10.0.0.77|rename|ok|/srv/samba/tanarok/Prezentaciok/samba_alapok.pptx|/srv/samba/tanarok/Prezentaciok/samba_alapok.pptx.locked
+Dec 10 08:25:10 dc1 smbd_audit[5305]: kovacs|10.0.0.77|pwrite|ok|85525|/srv/samba/tanarok/Prezentaciok/samba_alapok.pptx.locked
+Dec 10 08:25:24 dc1 smbd_audit[5077]: kovacs|10.0.0.77|rename|ok|/srv/samba/kozos/Dokumentumok/ertekezlet.docx|/srv/samba/kozos/Dokumentumok/ertekezlet.docx.locked
+Dec 10 08:25:26 dc1 smbd_audit[5910]: kovacs|10.0.0.77|pwrite|ok|128727|/srv/samba/kozos/Dokumentumok/ertekezlet.docx.locked
+Dec 10 08:25:38 dc1 smbd_audit[3935]: kovacs|10.0.0.77|rename|ok|/srv/samba/kozos/Prezentaciok/samba_alapok.pptx|/srv/samba/kozos/Prezentaciok/samba_alapok.pptx.locked
+Dec 10 08:25:40 dc1 smbd_audit[9617]: kovacs|10.0.0.77|pwrite|ok|19874|/srv/samba/kozos/Prezentaciok/samba_alapok.pptx.locked
+Dec 10 08:25:55 dc1 smbd_audit[3631]: kovacs|10.0.0.77|rename|ok|/srv/samba/oktatas/Tananyag/halozatok.pdf|/srv/samba/oktatas/Tananyag/halozatok.pdf.locked
+Dec 10 08:25:59 dc1 smbd_audit[9582]: kovacs|10.0.0.77|pwrite|ok|61764|/srv/samba/oktatas/Tananyag/halozatok.pdf.locked
+Dec 10 08:26:13 dc1 smbd_audit[5923]: kovacs|10.0.0.77|rename|ok|/srv/samba/kozos/Prezentaciok/samba_alapok.pptx|/srv/samba/kozos/Prezentaciok/samba_alapok.pptx.locked
+Dec 10 08:26:21 dc1 smbd_audit[2639]: kovacs|10.0.0.77|pwrite|ok|40024|/srv/samba/kozos/Prezentaciok/samba_alapok.pptx.locked
+Dec 10 08:26:36 dc1 smbd_audit[4830]: kovacs|10.0.0.77|rename|ok|/srv/samba/tanarok/Prezentaciok/samba_alapok.pptx|/srv/samba/tanarok/Prezentaciok/samba_alapok.pptx.locked
+Dec 10 08:26:49 dc1 smbd_audit[4496]: kovacs|10.0.0.77|pwrite|ok|89339|/srv/samba/tanarok/Prezentaciok/samba_alapok.pptx.locked
+Dec 10 08:27:04 dc1 smbd_audit[6175]: kovacs|10.0.0.77|rename|ok|/srv/samba/tanarok/Archivum/2025/osszesites.zip|/srv/samba/tanarok/Archivum/2025/osszesites.zip.locked
+Dec 10 08:27:20 dc1 smbd_audit[8883]: kovacs|10.0.0.77|pwrite|ok|84416|/srv/samba/tanarok/Archivum/2025/osszesites.zip.locked
+Dec 10 08:27:28 dc1 smbd_audit[6666]: kovacs|10.0.0.77|rename|ok|/srv/samba/oktatas/Dokumentumok/ertekezlet.docx|/srv/samba/oktatas/Dokumentumok/ertekezlet.docx.locked
+Dec 10 08:27:35 dc1 smbd_audit[9595]: kovacs|10.0.0.77|pwrite|ok|33139|/srv/samba/oktatas/Dokumentumok/ertekezlet.docx.locked
+Dec 10 08:27:54 dc1 smbd_audit[7695]: kovacs|10.0.0.77|rename|ok|/srv/samba/tanarok/Kozos/iskolai_naptar.ods|/srv/samba/tanarok/Kozos/iskolai_naptar.ods.locked
+Dec 10 08:28:06 dc1 smbd_audit[3859]: kovacs|10.0.0.77|pwrite|ok|5652|/srv/samba/tanarok/Kozos/iskolai_naptar.ods.locked
+Dec 10 08:28:24 dc1 smbd_audit[6532]: kovacs|10.0.0.77|rename|ok|/srv/samba/kozos/Archivum/2025/osszesites.zip|/srv/samba/kozos/Archivum/2025/osszesites.zip.locked
+Dec 10 08:28:33 dc1 smbd_audit[5866]: kovacs|10.0.0.77|pwrite|ok|68505|/srv/samba/kozos/Archivum/2025/osszesites.zip.locked
+Dec 10 08:28:35 dc1 smbd_audit[1556]: kovacs|10.0.0.77|rename|ok|/srv/samba/kozos/Prezentaciok/samba_alapok.pptx|/srv/samba/kozos/Prezentaciok/samba_alapok.pptx.locked
+Dec 10 08:28:53 dc1 smbd_audit[2294]: kovacs|10.0.0.77|pwrite|ok|24879|/srv/samba/kozos/Prezentaciok/samba_alapok.pptx.locked
+Dec 10 08:29:08 dc1 smbd_audit[2216]: kovacs|10.0.0.77|rename|ok|/srv/samba/tanarok/Archivum/2025/osszesites.zip|/srv/samba/tanarok/Archivum/2025/osszesites.zip.locked
+Dec 10 08:29:21 dc1 smbd_audit[8407]: kovacs|10.0.0.77|pwrite|ok|71859|/srv/samba/tanarok/Archivum/2025/osszesites.zip.locked
+Dec 10 08:29:38 dc1 smbd_audit[4889]: kovacs|10.0.0.77|rename|ok|/srv/samba/oktatas/Tananyag/halozatok.pdf|/srv/samba/oktatas/Tananyag/halozatok.pdf.locked
+Dec 10 08:30:00 dc1 smbd_audit[3731]: kovacs|10.0.0.77|pwrite|ok|129833|/srv/samba/oktatas/Tananyag/halozatok.pdf.locked
+Dec 10 08:30:22 dc1 smbd_audit[6974]: kovacs|10.0.0.77|rename|ok|/srv/samba/oktatas/Archivum/2025/osszesites.zip|/srv/samba/oktatas/Archivum/2025/osszesites.zip.locked
+Dec 10 08:30:44 dc1 smbd_audit[4517]: kovacs|10.0.0.77|pwrite|ok|22488|/srv/samba/oktatas/Archivum/2025/osszesites.zip.locked
+Dec 10 08:31:01 dc1 smbd_audit[2757]: kovacs|10.0.0.77|rename|ok|/srv/samba/tanarok/Prezentaciok/samba_alapok.pptx|/srv/samba/tanarok/Prezentaciok/samba_alapok.pptx.locked
+Dec 10 08:31:25 dc1 smbd_audit[8986]: kovacs|10.0.0.77|pwrite|ok|100927|/srv/samba/tanarok/Prezentaciok/samba_alapok.pptx.locked
+Dec 10 08:31:39 dc1 smbd_audit[2893]: kovacs|10.0.0.77|rename|ok|/srv/samba/oktatas/Vizsgak/2026/feladatsor.docx|/srv/samba/oktatas/Vizsgak/2026/feladatsor.docx.locked
+Dec 10 08:31:53 dc1 smbd_audit[3124]: kovacs|10.0.0.77|pwrite|ok|4662|/srv/samba/oktatas/Vizsgak/2026/feladatsor.docx.locked
+Dec 10 08:32:12 dc1 smbd_audit[3651]: kovacs|10.0.0.77|rename|ok|/srv/samba/oktatas/Kozos/iskolai_naptar.ods|/srv/samba/oktatas/Kozos/iskolai_naptar.ods.locked
+Dec 10 08:32:21 dc1 smbd_audit[3019]: kovacs|10.0.0.77|pwrite|ok|58872|/srv/samba/oktatas/Kozos/iskolai_naptar.ods.locked
+Dec 10 08:32:44 dc1 smbd_audit[8702]: kovacs|10.0.0.77|rename|ok|/srv/samba/oktatas/Beosztas/december.xlsx|/srv/samba/oktatas/Beosztas/december.xlsx.locked
+Dec 10 08:33:08 dc1 smbd_audit[6977]: kovacs|10.0.0.77|pwrite|ok|41852|/srv/samba/oktatas/Beosztas/december.xlsx.locked
+Dec 10 08:33:21 dc1 smbd_audit[9819]: kovacs|10.0.0.77|rename|ok|/srv/samba/oktatas/Archivum/2025/osszesites.zip|/srv/samba/oktatas/Archivum/2025/osszesites.zip.locked
+Dec 10 08:33:41 dc1 smbd_audit[7499]: kovacs|10.0.0.77|pwrite|ok|76887|/srv/samba/oktatas/Archivum/2025/osszesites.zip.locked
+Dec 10 08:33:42 dc1 smbd_audit[9384]: kovacs|10.0.0.77|rename|ok|/srv/samba/tanarok/Archivum/2025/osszesites.zip|/srv/samba/tanarok/Archivum/2025/osszesites.zip.locked
+Dec 10 08:33:57 dc1 smbd_audit[6115]: kovacs|10.0.0.77|pwrite|ok|53991|/srv/samba/tanarok/Archivum/2025/osszesites.zip.locked
+Dec 10 08:34:02 dc1 smbd_audit[8337]: kovacs|10.0.0.77|rename|ok|/srv/samba/kozos/Prezentaciok/samba_alapok.pptx|/srv/samba/kozos/Prezentaciok/samba_alapok.pptx.locked
+Dec 10 08:34:15 dc1 smbd_audit[5000]: kovacs|10.0.0.77|pwrite|ok|79519|/srv/samba/kozos/Prezentaciok/samba_alapok.pptx.locked
+Dec 10 08:34:26 dc1 smbd_audit[5175]: kovacs|10.0.0.77|rename|ok|/srv/samba/kozos/Archivum/2025/osszesites.zip|/srv/samba/kozos/Archivum/2025/osszesites.zip.locked
+Dec 10 08:34:37 dc1 smbd_audit[4547]: kovacs|10.0.0.77|pwrite|ok|129763|/srv/samba/kozos/Archivum/2025/osszesites.zip.locked
+Dec 10 08:34:38 dc1 smbd_audit[1977]: kovacs|10.0.0.77|rename|ok|/srv/samba/oktatas/Dokumentumok/ertekezlet.docx|/srv/samba/oktatas/Dokumentumok/ertekezlet.docx.locked
+Dec 10 08:34:57 dc1 smbd_audit[9348]: kovacs|10.0.0.77|pwrite|ok|37722|/srv/samba/oktatas/Dokumentumok/ertekezlet.docx.locked
+Dec 10 08:35:15 dc1 smbd_audit[8362]: kovacs|10.0.0.77|rename|ok|/srv/samba/oktatas/Prezentaciok/samba_alapok.pptx|/srv/samba/oktatas/Prezentaciok/samba_alapok.pptx.locked
+Dec 10 08:35:32 dc1 smbd_audit[8246]: kovacs|10.0.0.77|pwrite|ok|71918|/srv/samba/oktatas/Prezentaciok/samba_alapok.pptx.locked
+Dec 10 08:35:44 dc1 smbd_audit[1867]: kovacs|10.0.0.77|rename|ok|/srv/samba/oktatas/Beosztas/december.xlsx|/srv/samba/oktatas/Beosztas/december.xlsx.locked
+Dec 10 08:36:06 dc1 smbd_audit[6952]: kovacs|10.0.0.77|pwrite|ok|82047|/srv/samba/oktatas/Beosztas/december.xlsx.locked
+Dec 10 08:36:28 dc1 smbd_audit[2318]: kovacs|10.0.0.77|rename|ok|/srv/samba/oktatas/Dokumentumok/ertekezlet.docx|/srv/samba/oktatas/Dokumentumok/ertekezlet.docx.locked
+Dec 10 08:36:36 dc1 smbd_audit[2821]: kovacs|10.0.0.77|pwrite|ok|72941|/srv/samba/oktatas/Dokumentumok/ertekezlet.docx.locked
+Dec 10 08:36:53 dc1 smbd_audit[7768]: kovacs|10.0.0.77|rename|ok|/srv/samba/oktatas/Archivum/2025/osszesites.zip|/srv/samba/oktatas/Archivum/2025/osszesites.zip.locked
+Dec 10 08:37:11 dc1 smbd_audit[3726]: kovacs|10.0.0.77|pwrite|ok|89100|/srv/samba/oktatas/Archivum/2025/osszesites.zip.locked
+Dec 10 08:37:27 dc1 smbd_audit[7780]: kovacs|10.0.0.77|rename|ok|/srv/samba/kozos/Kozos/iskolai_naptar.ods|/srv/samba/kozos/Kozos/iskolai_naptar.ods.locked
+Dec 10 08:37:52 dc1 smbd_audit[6824]: kovacs|10.0.0.77|pwrite|ok|61789|/srv/samba/kozos/Kozos/iskolai_naptar.ods.locked
+Dec 10 08:37:58 dc1 smbd_audit[7142]: kovacs|10.0.0.77|rename|ok|/srv/samba/tanarok/Tananyag/halozatok.pdf|/srv/samba/tanarok/Tananyag/halozatok.pdf.locked
+Dec 10 08:38:10 dc1 smbd_audit[2430]: kovacs|10.0.0.77|pwrite|ok|45787|/srv/samba/tanarok/Tananyag/halozatok.pdf.locked
+Dec 10 08:38:14 dc1 smbd_audit[6031]: kovacs|10.0.0.77|rename|ok|/srv/samba/oktatas/Vizsgak/2026/feladatsor.docx|/srv/samba/oktatas/Vizsgak/2026/feladatsor.docx.locked
+Dec 10 08:38:25 dc1 smbd_audit[9537]: kovacs|10.0.0.77|pwrite|ok|94520|/srv/samba/oktatas/Vizsgak/2026/feladatsor.docx.locked
+Dec 10 08:38:42 dc1 smbd_audit[5950]: kovacs|10.0.0.77|rename|ok|/srv/samba/oktatas/Vizsgak/2026/feladatsor.docx|/srv/samba/oktatas/Vizsgak/2026/feladatsor.docx.locked
+Dec 10 08:38:59 dc1 smbd_audit[4604]: kovacs|10.0.0.77|pwrite|ok|111072|/srv/samba/oktatas/Vizsgak/2026/feladatsor.docx.locked
+Dec 10 08:39:13 dc1 smbd_audit[4188]: kovacs|10.0.0.77|rename|ok|/srv/samba/tanarok/Diakok/osztalylista.xlsx|/srv/samba/tanarok/Diakok/osztalylista.xlsx.locked
+Dec 10 08:39:34 dc1 smbd_audit[2946]: kovacs|10.0.0.77|pwrite|ok|11982|/srv/samba/tanarok/Diakok/osztalylista.xlsx.locked
+Dec 10 08:39:57 dc1 smbd_audit[7940]: kovacs|10.0.0.77|rename|ok|/srv/samba/oktatas/Dokumentumok/ertekezlet.docx|/srv/samba/oktatas/Dokumentumok/ertekezlet.docx.locked
+Dec 10 08:39:58 dc1 smbd_audit[6225]: kovacs|10.0.0.77|pwrite|ok|5502|/srv/samba/oktatas/Dokumentumok/ertekezlet.docx.locked
+Dec 10 08:40:08 dc1 smbd_audit[7713]: kovacs|10.0.0.77|rename|ok|/srv/samba/tanarok/Dokumentumok/ertekezlet.docx|/srv/samba/tanarok/Dokumentumok/ertekezlet.docx.locked
+Dec 10 08:40:12 dc1 smbd_audit[1452]: kovacs|10.0.0.77|pwrite|ok|114479|/srv/samba/tanarok/Dokumentumok/ertekezlet.docx.locked
+Dec 10 08:40:19 dc1 smbd_audit[4070]: kovacs|10.0.0.77|rename|ok|/srv/samba/tanarok/Dokumentumok/ertekezlet.docx|/srv/samba/tanarok/Dokumentumok/ertekezlet.docx.locked
+Dec 10 08:40:44 dc1 smbd_audit[5558]: kovacs|10.0.0.77|pwrite|ok|69351|/srv/samba/tanarok/Dokumentumok/ertekezlet.docx.locked
+Dec 10 08:41:03 dc1 smbd_audit[4452]: kovacs|10.0.0.77|rename|ok|/srv/samba/tanarok/Vizsgak/2026/feladatsor.docx|/srv/samba/tanarok/Vizsgak/2026/feladatsor.docx.locked
+Dec 10 08:41:23 dc1 smbd_audit[3190]: kovacs|10.0.0.77|pwrite|ok|57979|/srv/samba/tanarok/Vizsgak/2026/feladatsor.docx.locked
+Dec 10 08:41:40 dc1 smbd_audit[9547]: kovacs|10.0.0.77|rename|ok|/srv/samba/kozos/Vizsgak/2026/feladatsor.docx|/srv/samba/kozos/Vizsgak/2026/feladatsor.docx.locked
+Dec 10 08:41:41 dc1 smbd_audit[2840]: kovacs|10.0.0.77|pwrite|ok|18074|/srv/samba/kozos/Vizsgak/2026/feladatsor.docx.locked
+Dec 10 08:41:58 dc1 smbd_audit[9235]: kovacs|10.0.0.77|rename|ok|/srv/samba/kozos/Vizsgak/2026/feladatsor.docx|/srv/samba/kozos/Vizsgak/2026/feladatsor.docx.locked
+Dec 10 08:42:13 dc1 smbd_audit[8255]: kovacs|10.0.0.77|pwrite|ok|111986|/srv/samba/kozos/Vizsgak/2026/feladatsor.docx.locked
+Dec 10 08:42:35 dc1 smbd_audit[6489]: kovacs|10.0.0.77|rename|ok|/srv/samba/kozos/Dokumentumok/ertekezlet.docx|/srv/samba/kozos/Dokumentumok/ertekezlet.docx.locked
+Dec 10 08:42:58 dc1 smbd_audit[5103]: kovacs|10.0.0.77|pwrite|ok|22960|/srv/samba/kozos/Dokumentumok/ertekezlet.docx.locked
+Dec 10 08:43:04 dc1 smbd_audit[1738]: kovacs|10.0.0.77|rename|ok|/srv/samba/oktatas/Prezentaciok/samba_alapok.pptx|/srv/samba/oktatas/Prezentaciok/samba_alapok.pptx.locked
+Dec 10 08:43:25 dc1 smbd_audit[2829]: kovacs|10.0.0.77|pwrite|ok|39041|/srv/samba/oktatas/Prezentaciok/samba_alapok.pptx.locked
+Dec 10 08:43:37 dc1 smbd_audit[4340]: kovacs|10.0.0.77|rename|ok|/srv/samba/tanarok/Tananyag/halozatok.pdf|/srv/samba/tanarok/Tananyag/halozatok.pdf.locked
+Dec 10 08:43:57 dc1 smbd_audit[7518]: kovacs|10.0.0.77|pwrite|ok|63057|/srv/samba/tanarok/Tananyag/halozatok.pdf.locked
+Dec 10 08:44:05 dc1 smbd_audit[7687]: kovacs|10.0.0.77|rename|ok|/srv/samba/kozos/Dokumentumok/ertekezlet.docx|/srv/samba/kozos/Dokumentumok/ertekezlet.docx.locked
+Dec 10 08:44:30 dc1 smbd_audit[1919]: kovacs|10.0.0.77|pwrite|ok|80466|/srv/samba/kozos/Dokumentumok/ertekezlet.docx.locked
+Dec 10 08:44:50 dc1 smbd_audit[5104]: kovacs|10.0.0.77|rename|ok|/srv/samba/oktatas/Dokumentumok/ertekezlet.docx|/srv/samba/oktatas/Dokumentumok/ertekezlet.docx.locked
+Dec 10 08:44:58 dc1 smbd_audit[1920]: kovacs|10.0.0.77|pwrite|ok|36776|/srv/samba/oktatas/Dokumentumok/ertekezlet.docx.locked
+Dec 10 08:45:09 dc1 smbd_audit[1300]: kovacs|10.0.0.77|rename|ok|/srv/samba/kozos/Vizsgak/2026/feladatsor.docx|/srv/samba/kozos/Vizsgak/2026/feladatsor.docx.locked
+Dec 10 08:45:24 dc1 smbd_audit[6175]: kovacs|10.0.0.77|pwrite|ok|121912|/srv/samba/kozos/Vizsgak/2026/feladatsor.docx.locked
+Dec 10 08:45:40 dc1 smbd_audit[2306]: kovacs|10.0.0.77|rename|ok|/srv/samba/oktatas/Prezentaciok/samba_alapok.pptx|/srv/samba/oktatas/Prezentaciok/samba_alapok.pptx.locked
+Dec 10 08:46:02 dc1 smbd_audit[7586]: kovacs|10.0.0.77|pwrite|ok|35937|/srv/samba/oktatas/Prezentaciok/samba_alapok.pptx.locked
+Dec 10 08:46:16 dc1 smbd_audit[6265]: kovacs|10.0.0.77|rename|ok|/srv/samba/tanarok/Diakok/osztalylista.xlsx|/srv/samba/tanarok/Diakok/osztalylista.xlsx.locked
+Dec 10 08:46:39 dc1 smbd_audit[9136]: kovacs|10.0.0.77|pwrite|ok|56341|/srv/samba/tanarok/Diakok/osztalylista.xlsx.locked
+Dec 10 08:46:42 dc1 smbd_audit[4042]: kovacs|10.0.0.77|rename|ok|/srv/samba/kozos/Diakok/osztalylista.xlsx|/srv/samba/kozos/Diakok/osztalylista.xlsx.locked
+Dec 10 08:46:54 dc1 smbd_audit[7409]: kovacs|10.0.0.77|pwrite|ok|26368|/srv/samba/kozos/Diakok/osztalylista.xlsx.locked
+Dec 10 08:47:04 dc1 smbd_audit[7688]: kovacs|10.0.0.77|rename|ok|/srv/samba/kozos/Dokumentumok/ertekezlet.docx|/srv/samba/kozos/Dokumentumok/ertekezlet.docx.locked
+Dec 10 08:47:16 dc1 smbd_audit[3082]: kovacs|10.0.0.77|pwrite|ok|77697|/srv/samba/kozos/Dokumentumok/ertekezlet.docx.locked
+Dec 10 08:47:27 dc1 smbd_audit[7805]: kovacs|10.0.0.77|rename|ok|/srv/samba/oktatas/Kozos/iskolai_naptar.ods|/srv/samba/oktatas/Kozos/iskolai_naptar.ods.locked
+Dec 10 08:47:30 dc1 smbd_audit[3219]: kovacs|10.0.0.77|pwrite|ok|89460|/srv/samba/oktatas/Kozos/iskolai_naptar.ods.locked
+Dec 10 08:47:48 dc1 smbd_audit[5213]: kovacs|10.0.0.77|rename|ok|/srv/samba/oktatas/Archivum/2025/osszesites.zip|/srv/samba/oktatas/Archivum/2025/osszesites.zip.locked
+Dec 10 08:47:55 dc1 smbd_audit[8851]: kovacs|10.0.0.77|pwrite|ok|54868|/srv/samba/oktatas/Archivum/2025/osszesites.zip.locked
+Dec 10 08:48:03 dc1 smbd_audit[8336]: kovacs|10.0.0.77|rename|ok|/srv/samba/oktatas/Archivum/2025/osszesites.zip|/srv/samba/oktatas/Archivum/2025/osszesites.zip.locked
+Dec 10 08:48:12 dc1 smbd_audit[1614]: kovacs|10.0.0.77|pwrite|ok|8672|/srv/samba/oktatas/Archivum/2025/osszesites.zip.locked
+Dec 10 08:48:20 dc1 smbd_audit[3327]: kovacs|10.0.0.77|rename|ok|/srv/samba/oktatas/Vizsgak/2026/feladatsor.docx|/srv/samba/oktatas/Vizsgak/2026/feladatsor.docx.locked
+Dec 10 08:48:27 dc1 smbd_audit[5618]: kovacs|10.0.0.77|pwrite|ok|16237|/srv/samba/oktatas/Vizsgak/2026/feladatsor.docx.locked
+Dec 10 08:48:45 dc1 smbd_audit[8463]: kovacs|10.0.0.77|rename|ok|/srv/samba/tanarok/Vizsgak/2026/feladatsor.docx|/srv/samba/tanarok/Vizsgak/2026/feladatsor.docx.locked
+Dec 10 08:48:53 dc1 smbd_audit[3808]: kovacs|10.0.0.77|pwrite|ok|65313|/srv/samba/tanarok/Vizsgak/2026/feladatsor.docx.locked
+Dec 10 08:49:00 dc1 smbd_audit[7838]: kovacs|10.0.0.77|rename|ok|/srv/samba/oktatas/Archivum/2025/osszesites.zip|/srv/samba/oktatas/Archivum/2025/osszesites.zip.locked
+Dec 10 08:49:21 dc1 smbd_audit[4608]: kovacs|10.0.0.77|pwrite|ok|53496|/srv/samba/oktatas/Archivum/2025/osszesites.zip.locked
+Dec 10 08:49:38 dc1 smbd_audit[4549]: kovacs|10.0.0.77|rename|ok|/srv/samba/oktatas/Beosztas/december.xlsx|/srv/samba/oktatas/Beosztas/december.xlsx.locked
+Dec 10 08:49:53 dc1 smbd_audit[3345]: kovacs|10.0.0.77|pwrite|ok|33885|/srv/samba/oktatas/Beosztas/december.xlsx.locked
+Dec 10 08:50:13 dc1 smbd_audit[8414]: kovacs|10.0.0.77|rename|ok|/srv/samba/tanarok/Prezentaciok/samba_alapok.pptx|/srv/samba/tanarok/Prezentaciok/samba_alapok.pptx.locked
+Dec 10 08:50:25 dc1 smbd_audit[5234]: kovacs|10.0.0.77|pwrite|ok|81109|/srv/samba/tanarok/Prezentaciok/samba_alapok.pptx.locked
+Dec 10 08:50:30 dc1 smbd_audit[3211]: kovacs|10.0.0.77|rename|ok|/srv/samba/oktatas/Diakok/osztalylista.xlsx|/srv/samba/oktatas/Diakok/osztalylista.xlsx.locked
+Dec 10 08:50:47 dc1 smbd_audit[2698]: kovacs|10.0.0.77|pwrite|ok|92943|/srv/samba/oktatas/Diakok/osztalylista.xlsx.locked
+Dec 10 08:51:11 dc1 smbd_audit[7504]: kovacs|10.0.0.77|rename|ok|/srv/samba/tanarok/Prezentaciok/samba_alapok.pptx|/srv/samba/tanarok/Prezentaciok/samba_alapok.pptx.locked
+Dec 10 08:51:33 dc1 smbd_audit[3576]: kovacs|10.0.0.77|pwrite|ok|7859|/srv/samba/tanarok/Prezentaciok/samba_alapok.pptx.locked
+Dec 10 08:51:46 dc1 smbd_audit[2609]: kovacs|10.0.0.77|rename|ok|/srv/samba/oktatas/Dokumentumok/ertekezlet.docx|/srv/samba/oktatas/Dokumentumok/ertekezlet.docx.locked
+Dec 10 08:51:52 dc1 smbd_audit[4993]: kovacs|10.0.0.77|pwrite|ok|95146|/srv/samba/oktatas/Dokumentumok/ertekezlet.docx.locked
+Dec 10 08:52:14 dc1 smbd_audit[2985]: kovacs|10.0.0.77|rename|ok|/srv/samba/oktatas/Diakok/osztalylista.xlsx|/srv/samba/oktatas/Diakok/osztalylista.xlsx.locked
+Dec 10 08:52:32 dc1 smbd_audit[7122]: kovacs|10.0.0.77|pwrite|ok|13019|/srv/samba/oktatas/Diakok/osztalylista.xlsx.locked
+Dec 10 08:52:39 dc1 smbd_audit[2279]: kovacs|10.0.0.77|rename|ok|/srv/samba/tanarok/Prezentaciok/samba_alapok.pptx|/srv/samba/tanarok/Prezentaciok/samba_alapok.pptx.locked
+Dec 10 08:52:49 dc1 smbd_audit[2640]: kovacs|10.0.0.77|pwrite|ok|98299|/srv/samba/tanarok/Prezentaciok/samba_alapok.pptx.locked
+Dec 10 08:52:54 dc1 smbd_audit[7736]: kovacs|10.0.0.77|rename|ok|/srv/samba/kozos/Prezentaciok/samba_alapok.pptx|/srv/samba/kozos/Prezentaciok/samba_alapok.pptx.locked
+Dec 10 08:53:06 dc1 smbd_audit[7808]: kovacs|10.0.0.77|pwrite|ok|41106|/srv/samba/kozos/Prezentaciok/samba_alapok.pptx.locked
+Dec 10 08:53:15 dc1 smbd_audit[4090]: kovacs|10.0.0.77|rename|ok|/srv/samba/oktatas/Vizsgak/2026/feladatsor.docx|/srv/samba/oktatas/Vizsgak/2026/feladatsor.docx.locked
+Dec 10 08:53:27 dc1 smbd_audit[6957]: kovacs|10.0.0.77|pwrite|ok|7972|/srv/samba/oktatas/Vizsgak/2026/feladatsor.docx.locked
+Dec 10 08:53:49 dc1 smbd_audit[8778]: kovacs|10.0.0.77|rename|ok|/srv/samba/oktatas/Dokumentumok/ertekezlet.docx|/srv/samba/oktatas/Dokumentumok/ertekezlet.docx.locked
+Dec 10 08:54:02 dc1 smbd_audit[6969]: kovacs|10.0.0.77|pwrite|ok|36657|/srv/samba/oktatas/Dokumentumok/ertekezlet.docx.locked
+Dec 10 08:54:08 dc1 smbd_audit[5975]: kovacs|10.0.0.77|rename|ok|/srv/samba/tanarok/Tananyag/halozatok.pdf|/srv/samba/tanarok/Tananyag/halozatok.pdf.locked
+Dec 10 08:54:17 dc1 smbd_audit[4791]: kovacs|10.0.0.77|pwrite|ok|19199|/srv/samba/tanarok/Tananyag/halozatok.pdf.locked
+Dec 10 08:54:30 dc1 smbd_audit[1855]: kovacs|10.0.0.77|rename|ok|/srv/samba/tanarok/Dokumentumok/ertekezlet.docx|/srv/samba/tanarok/Dokumentumok/ertekezlet.docx.locked
+Dec 10 08:54:36 dc1 smbd_audit[8256]: kovacs|10.0.0.77|pwrite|ok|83857|/srv/samba/tanarok/Dokumentumok/ertekezlet.docx.locked
+Dec 10 08:54:41 dc1 smbd_audit[7438]: kovacs|10.0.0.77|rename|ok|/srv/samba/kozos/Prezentaciok/samba_alapok.pptx|/srv/samba/kozos/Prezentaciok/samba_alapok.pptx.locked
+Dec 10 08:54:43 dc1 smbd_audit[6294]: kovacs|10.0.0.77|pwrite|ok|100869|/srv/samba/kozos/Prezentaciok/samba_alapok.pptx.locked
+Dec 10 08:55:02 dc1 smbd_audit[4929]: kovacs|10.0.0.77|rename|ok|/srv/samba/tanarok/Vizsgak/2026/feladatsor.docx|/srv/samba/tanarok/Vizsgak/2026/feladatsor.docx.locked
+Dec 10 08:55:18 dc1 smbd_audit[9732]: kovacs|10.0.0.77|pwrite|ok|78828|/srv/samba/tanarok/Vizsgak/2026/feladatsor.docx.locked
+Dec 10 08:55:40 dc1 smbd_audit[6918]: kovacs|10.0.0.77|rename|ok|/srv/samba/oktatas/Kozos/iskolai_naptar.ods|/srv/samba/oktatas/Kozos/iskolai_naptar.ods.locked
+Dec 10 08:55:41 dc1 smbd_audit[3032]: kovacs|10.0.0.77|pwrite|ok|126736|/srv/samba/oktatas/Kozos/iskolai_naptar.ods.locked
+Dec 10 08:55:43 dc1 smbd_audit[1975]: kovacs|10.0.0.77|rename|ok|/srv/samba/tanarok/Prezentaciok/samba_alapok.pptx|/srv/samba/tanarok/Prezentaciok/samba_alapok.pptx.locked
+Dec 10 08:56:05 dc1 smbd_audit[3021]: kovacs|10.0.0.77|pwrite|ok|36137|/srv/samba/tanarok/Prezentaciok/samba_alapok.pptx.locked
+Dec 10 08:56:12 dc1 smbd_audit[6863]: kovacs|10.0.0.77|rename|ok|/srv/samba/kozos/Archivum/2025/osszesites.zip|/srv/samba/kozos/Archivum/2025/osszesites.zip.locked
+Dec 10 08:56:15 dc1 smbd_audit[8035]: kovacs|10.0.0.77|pwrite|ok|102337|/srv/samba/kozos/Archivum/2025/osszesites.zip.locked
+Dec 10 08:56:39 dc1 smbd_audit[4817]: kovacs|10.0.0.77|rename|ok|/srv/samba/tanarok/Kozos/iskolai_naptar.ods|/srv/samba/tanarok/Kozos/iskolai_naptar.ods.locked
+Dec 10 08:56:56 dc1 smbd_audit[2673]: kovacs|10.0.0.77|pwrite|ok|40948|/srv/samba/tanarok/Kozos/iskolai_naptar.ods.locked
+Dec 10 08:57:11 dc1 smbd_audit[6775]: kovacs|10.0.0.77|rename|ok|/srv/samba/oktatas/Kozos/iskolai_naptar.ods|/srv/samba/oktatas/Kozos/iskolai_naptar.ods.locked
+Dec 10 08:57:28 dc1 smbd_audit[8618]: kovacs|10.0.0.77|pwrite|ok|94748|/srv/samba/oktatas/Kozos/iskolai_naptar.ods.locked
+Dec 10 08:57:50 dc1 smbd_audit[4574]: kovacs|10.0.0.77|rename|ok|/srv/samba/tanarok/Dokumentumok/ertekezlet.docx|/srv/samba/tanarok/Dokumentumok/ertekezlet.docx.locked
+Dec 10 08:58:12 dc1 smbd_audit[9586]: kovacs|10.0.0.77|pwrite|ok|60240|/srv/samba/tanarok/Dokumentumok/ertekezlet.docx.locked
+Dec 10 08:58:37 dc1 smbd_audit[4301]: kovacs|10.0.0.77|rename|ok|/srv/samba/kozos/Beosztas/december.xlsx|/srv/samba/kozos/Beosztas/december.xlsx.locked
+Dec 10 08:59:00 dc1 smbd_audit[5479]: kovacs|10.0.0.77|pwrite|ok|9822|/srv/samba/kozos/Beosztas/december.xlsx.locked
+Dec 10 08:59:25 dc1 smbd_audit[5066]: kovacs|10.0.0.77|rename|ok|/srv/samba/kozos/Vizsgak/2026/feladatsor.docx|/srv/samba/kozos/Vizsgak/2026/feladatsor.docx.locked
+Dec 10 08:59:34 dc1 smbd_audit[5290]: kovacs|10.0.0.77|pwrite|ok|75390|/srv/samba/kozos/Vizsgak/2026/feladatsor.docx.locked
+Dec 10 08:59:46 dc1 smbd_audit[6889]: kovacs|10.0.0.77|rename|ok|/srv/samba/kozos/Vizsgak/2026/feladatsor.docx|/srv/samba/kozos/Vizsgak/2026/feladatsor.docx.locked
+Dec 10 08:59:49 dc1 smbd_audit[4499]: kovacs|10.0.0.77|pwrite|ok|58050|/srv/samba/kozos/Vizsgak/2026/feladatsor.docx.locked
+Dec 10 08:59:54 dc1 smbd_audit[3437]: kovacs|10.0.0.77|rename|ok|/srv/samba/tanarok/Prezentaciok/samba_alapok.pptx|/srv/samba/tanarok/Prezentaciok/samba_alapok.pptx.locked
+Dec 10 09:00:17 dc1 smbd_audit[9169]: kovacs|10.0.0.77|pwrite|ok|94041|/srv/samba/tanarok/Prezentaciok/samba_alapok.pptx.locked
+Dec 10 09:00:18 dc1 smbd_audit[9644]: kovacs|10.0.0.77|unlink|ok|/srv/samba/oktatas/Diakok/osztalylista.xlsx
+Dec 10 09:00:41 dc1 smbd_audit[6104]: kovacs|10.0.0.77|unlinkat|ok|/srv/samba/oktatas/Vizsgak/2026/feladatsor.docx
+Dec 10 09:00:52 dc1 smbd_audit[3132]: kovacs|10.0.0.77|unlink|ok|/srv/samba/kozos/Vizsgak/2026/feladatsor.docx
+Dec 10 09:01:12 dc1 smbd_audit[8755]: kovacs|10.0.0.77|unlink|ok|/srv/samba/oktatas/Vizsgak/2026/feladatsor.docx
+Dec 10 09:01:35 dc1 smbd_audit[5940]: kovacs|10.0.0.77|unlink|ok|/srv/samba/oktatas/Diakok/osztalylista.xlsx
+Dec 10 09:01:42 dc1 smbd_audit[1911]: kovacs|10.0.0.77|unlinkat|ok|/srv/samba/kozos/Archivum/2025/osszesites.zip
+Dec 10 09:01:49 dc1 smbd_audit[3011]: kovacs|10.0.0.77|unlinkat|ok|/srv/samba/kozos/Prezentaciok/samba_alapok.pptx
+Dec 10 09:01:55 dc1 smbd_audit[6516]: kovacs|10.0.0.77|unlink|ok|/srv/samba/oktatas/Beosztas/december.xlsx
+Dec 10 09:02:05 dc1 smbd_audit[3954]: kovacs|10.0.0.77|unlinkat|ok|/srv/samba/oktatas/Beosztas/december.xlsx
+Dec 10 09:02:20 dc1 smbd_audit[9154]: kovacs|10.0.0.77|unlink|ok|/srv/samba/kozos/Dokumentumok/ertekezlet.docx
+Dec 10 09:02:24 dc1 smbd_audit[9209]: kovacs|10.0.0.77|unlinkat|ok|/srv/samba/kozos/Archivum/2025/osszesites.zip
+Dec 10 09:02:42 dc1 smbd_audit[6472]: kovacs|10.0.0.77|unlink|ok|/srv/samba/oktatas/Beosztas/december.xlsx
+Dec 10 09:03:03 dc1 smbd_audit[5885]: kovacs|10.0.0.77|unlink|ok|/srv/samba/kozos/Archivum/2025/osszesites.zip
+Dec 10 09:03:08 dc1 smbd_audit[1653]: kovacs|10.0.0.77|unlink|ok|/srv/samba/oktatas/Diakok/osztalylista.xlsx
+Dec 10 09:03:18 dc1 smbd_audit[7227]: kovacs|10.0.0.77|unlink|ok|/srv/samba/kozos/Kozos/iskolai_naptar.ods
+Dec 10 09:03:42 dc1 smbd_audit[6284]: kovacs|10.0.0.77|unlink|ok|/srv/samba/kozos/Vizsgak/2026/feladatsor.docx
+Dec 10 09:04:03 dc1 smbd_audit[7036]: kovacs|10.0.0.77|unlink|ok|/srv/samba/oktatas/Kozos/iskolai_naptar.ods
+Dec 10 09:04:08 dc1 smbd_audit[7250]: kovacs|10.0.0.77|unlinkat|ok|/srv/samba/oktatas/Diakok/osztalylista.xlsx
+Dec 10 09:04:10 dc1 smbd_audit[2956]: kovacs|10.0.0.77|unlink|ok|/srv/samba/oktatas/Diakok/osztalylista.xlsx
+Dec 10 09:04:26 dc1 smbd_audit[8130]: kovacs|10.0.0.77|unlink|ok|/srv/samba/oktatas/Dokumentumok/ertekezlet.docx
+Dec 10 09:04:46 dc1 smbd_audit[2514]: kovacs|10.0.0.77|unlinkat|ok|/srv/samba/oktatas/Vizsgak/2026/feladatsor.docx
+Dec 10 09:04:51 dc1 smbd_audit[8461]: kovacs|10.0.0.77|unlink|ok|/srv/samba/kozos/Diakok/osztalylista.xlsx
+Dec 10 09:05:06 dc1 smbd_audit[9054]: kovacs|10.0.0.77|unlink|ok|/srv/samba/oktatas/Tananyag/halozatok.pdf
+Dec 10 09:05:07 dc1 smbd_audit[1724]: kovacs|10.0.0.77|unlinkat|ok|/srv/samba/kozos/Diakok/osztalylista.xlsx
+Dec 10 09:05:10 dc1 smbd_audit[2106]: kovacs|10.0.0.77|unlinkat|ok|/srv/samba/oktatas/Vizsgak/2026/feladatsor.docx
+Dec 10 09:05:25 dc1 smbd_audit[1344]: kovacs|10.0.0.77|unlink|ok|/srv/samba/oktatas/Archivum/2025/osszesites.zip
+Dec 10 09:05:35 dc1 smbd_audit[1268]: kovacs|10.0.0.77|unlinkat|ok|/srv/samba/kozos/Vizsgak/2026/feladatsor.docx
+Dec 10 09:05:51 dc1 smbd_audit[2593]: kovacs|10.0.0.77|unlink|ok|/srv/samba/oktatas/Archivum/2025/osszesites.zip
+Dec 10 09:06:09 dc1 smbd_audit[3729]: kovacs|10.0.0.77|unlinkat|ok|/srv/samba/oktatas/Beosztas/december.xlsx
+Dec 10 09:06:33 dc1 smbd_audit[6631]: kovacs|10.0.0.77|unlink|ok|/srv/samba/oktatas/Tananyag/halozatok.pdf
+Dec 10 09:06:49 dc1 smbd_audit[3442]: kovacs|10.0.0.77|unlinkat|ok|/srv/samba/oktatas/Kozos/iskolai_naptar.ods
+Dec 10 09:06:56 dc1 smbd_audit[4845]: kovacs|10.0.0.77|unlink|ok|/srv/samba/oktatas/Archivum/2025/osszesites.zip
+Dec 10 09:07:18 dc1 smbd_audit[7295]: kovacs|10.0.0.77|unlink|ok|/srv/samba/oktatas/Tananyag/halozatok.pdf
+Dec 10 09:07:37 dc1 smbd_audit[8431]: kovacs|10.0.0.77|unlink|ok|/srv/samba/oktatas/Archivum/2025/osszesites.zip
+Dec 10 09:07:45 dc1 smbd_audit[4157]: kovacs|10.0.0.77|unlink|ok|/srv/samba/oktatas/Prezentaciok/samba_alapok.pptx
+Dec 10 09:07:54 dc1 smbd_audit[2755]: kovacs|10.0.0.77|unlink|ok|/srv/samba/kozos/Tananyag/halozatok.pdf
+Dec 10 09:08:02 dc1 smbd_audit[8706]: kovacs|10.0.0.77|unlinkat|ok|/srv/samba/kozos/Prezentaciok/samba_alapok.pptx
+Dec 10 09:08:16 dc1 smbd_audit[2403]: kovacs|10.0.0.77|unlink|ok|/srv/samba/kozos/Tananyag/halozatok.pdf
+Dec 10 09:08:37 dc1 smbd_audit[9640]: kovacs|10.0.0.77|unlink|ok|/srv/samba/oktatas/Vizsgak/2026/feladatsor.docx
+Dec 10 09:08:55 dc1 smbd_audit[4005]: kovacs|10.0.0.77|unlinkat|ok|/srv/samba/kozos/Beosztas/december.xlsx
+Dec 10 09:09:00 dc1 smbd_audit[7317]: kovacs|10.0.0.77|unlink|ok|/srv/samba/kozos/Beosztas/december.xlsx
+Dec 10 09:09:02 dc1 smbd_audit[7300]: kovacs|10.0.0.77|unlink|ok|/srv/samba/kozos/Kozos/iskolai_naptar.ods
+Dec 10 09:09:17 dc1 smbd_audit[6114]: kovacs|10.0.0.77|unlink|ok|/srv/samba/kozos/Dokumentumok/ertekezlet.docx
+Dec 10 09:09:20 dc1 smbd_audit[4503]: kovacs|10.0.0.77|unlinkat|ok|/srv/samba/kozos/Vizsgak/2026/feladatsor.docx
+Dec 10 09:09:32 dc1 smbd_audit[6793]: kovacs|10.0.0.77|unlink|ok|/srv/samba/kozos/Archivum/2025/osszesites.zip
+Dec 11 23:10:04 dc1 smbd_audit[5120]: nagy|10.0.0.22|open|ok|r|/srv/samba/vezetes/Koltsegvetes/2027.xlsx
+Dec 11 23:10:28 dc1 smbd_audit[9796]: nagy|10.0.0.22|pread|ok|r|/srv/samba/vezetes/Berszamfejtes/december.xlsx
+Dec 11 23:10:44 dc1 smbd_audit[1912]: nagy|10.0.0.22|pread|ok|r|/srv/samba/vezetes/Berszamfejtes/december.xlsx
+Dec 11 23:10:56 dc1 smbd_audit[6563]: nagy|10.0.0.22|opendir|ok|r|/srv/samba/vezetes/Berszamfejtes/december.xlsx
+Dec 11 23:11:18 dc1 smbd_audit[5172]: nagy|10.0.0.22|opendir|ok|r|/srv/samba/vezetes/Koltsegvetes/2027.xlsx
+Dec 11 23:11:25 dc1 smbd_audit[8519]: nagy|10.0.0.22|open|ok|r|/srv/samba/vezetes/Berszamfejtes/december.xlsx
+Dec 11 23:11:40 dc1 smbd_audit[3060]: nagy|10.0.0.22|pread|ok|r|/srv/samba/vezetes/Koltsegvetes/2027.xlsx
+Dec 11 23:11:44 dc1 smbd_audit[2408]: nagy|10.0.0.22|open|ok|r|/srv/samba/vezetes/Koltsegvetes/2027.xlsx
+Dec 11 23:11:49 dc1 smbd_audit[5951]: nagy|10.0.0.22|opendir|ok|r|/srv/samba/vezetes/Berszamfejtes/december.xlsx
+Dec 11 23:12:08 dc1 smbd_audit[5300]: nagy|10.0.0.22|opendir|ok|r|/srv/samba/vezetes/Szerzodesek/beszerzes.docx
+Dec 11 23:12:09 dc1 smbd_audit[1605]: nagy|10.0.0.22|open|ok|r|/srv/samba/vezetes/Berszamfejtes/december.xlsx
+Dec 11 23:12:25 dc1 smbd_audit[9421]: nagy|10.0.0.22|opendir|ok|r|/srv/samba/vezetes/Berszamfejtes/december.xlsx
+Dec 11 23:12:27 dc1 smbd_audit[2422]: nagy|10.0.0.22|opendir|ok|r|/srv/samba/vezetes/Szerzodesek/beszerzes.docx
+Dec 11 23:12:48 dc1 smbd_audit[7631]: nagy|10.0.0.22|pread|ok|r|/srv/samba/vezetes/Szemelyzet/elerhetosegek.xlsx
+Dec 11 23:13:11 dc1 smbd_audit[8549]: nagy|10.0.0.22|opendir|ok|r|/srv/samba/vezetes/Szerzodesek/beszerzes.docx
+Dec 11 23:13:31 dc1 smbd_audit[9670]: nagy|10.0.0.22|opendir|ok|r|/srv/samba/vezetes/Szerzodesek/beszerzes.docx
+Dec 11 23:13:42 dc1 smbd_audit[9855]: nagy|10.0.0.22|open|ok|r|/srv/samba/vezetes/Koltsegvetes/2027.xlsx
+Dec 11 23:13:47 dc1 smbd_audit[1915]: nagy|10.0.0.22|open|ok|r|/srv/samba/vezetes/Szemelyzet/elerhetosegek.xlsx
+Dec 11 23:13:59 dc1 smbd_audit[8863]: nagy|10.0.0.22|opendir|ok|r|/srv/samba/vezetes/Szemelyzet/elerhetosegek.xlsx
+Dec 11 23:14:14 dc1 smbd_audit[7555]: nagy|10.0.0.22|pread|ok|r|/srv/samba/vezetes/Berszamfejtes/december.xlsx
+Dec 11 23:14:15 dc1 smbd_audit[6696]: nagy|10.0.0.22|open|ok|r|/srv/samba/vezetes/Berszamfejtes/december.xlsx
+Dec 11 23:14:23 dc1 smbd_audit[1536]: nagy|10.0.0.22|open|ok|r|/srv/samba/vezetes/Szerzodesek/beszerzes.docx
+Dec 11 23:14:43 dc1 smbd_audit[1943]: nagy|10.0.0.22|open|ok|r|/srv/samba/vezetes/Szemelyzet/elerhetosegek.xlsx
+Dec 11 23:15:05 dc1 smbd_audit[3553]: nagy|10.0.0.22|pread|ok|r|/srv/samba/vezetes/Szemelyzet/elerhetosegek.xlsx
+Dec 11 23:15:14 dc1 smbd_audit[2240]: nagy|10.0.0.22|open|ok|r|/srv/samba/vezetes/Berszamfejtes/december.xlsx
