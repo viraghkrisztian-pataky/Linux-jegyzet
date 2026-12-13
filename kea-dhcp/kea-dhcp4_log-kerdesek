@@ -1,0 +1,43 @@
+1. kérdés – Az ismeretlen kliens
+
+Egy kliens ismételten próbál DHCP-címet kérni, de a szerver nem ismeri fel.
+- Mi a kliens MAC-címe?
+- Milyen IP-címről érkeznek a kérései?
+- Hányszor jelenik meg az DHCP4_UNKNOWN_CLIENT esemény?
+- Mi történik a kérésekkel?
+2. kérdés – Másnak fenntartott IP-cím
+
+Egy kliens olyan IP-címet próbál megszerezni, amely már egy másik eszköz számára van lefoglalva.
+- Melyik IP-címről van szó?
+- Melyik MAC-cím próbálja megszerezni?
+- Melyik MAC-cím számára van fenntartva?
+- Hányszor fordul elő ez a sikertelen címkiosztási kísérlet?
+3. kérdés – Hibás hálózati cím
+
+Egy szabályosan ismert kliens olyan IP-címet kér, amely nem tartozik a szerver által kezelt alhálózathoz.
+- Melyik kliens MAC-címe érintett?
+- Milyen címet próbál megszerezni?
+- Melyik alhálózatot kezeli a DHCP-szerver?
+- Hányszor ismétlődik ez a kérés?
+4. kérdés – Visszautasított DHCP-címek
+
+A naplóban több olyan esemény szerepel, amikor egy kliens visszautasít egy felajánlott IP-címet.
+- Melyik naplóesemény jelzi ezt?
+- Hány ilyen esemény található?
+- Mi történik ezekkel az IP-címekkel a szerveren?
+- Milyen naplózási szinttel jelennek meg ezek az események?
+5. kérdés – Felszabadított címek
+
+A naplóban olyan események is vannak, amikor a kliensek önként felszabadítják a korábban kiosztott címeiket.
+- Melyik esemény jelzi a kliens általi felszabadítást?
+- Melyik esemény jelzi a szerveroldali törlést?
+- Hány felszabadítás történt?
+- Miért fontos a két eseményt együtt vizsgálni?
+
+Megoldókulcs – oktatónak
+Kérdés	Helyes válasz
+1.	MAC: de:ad:be:ef:00:99, IP: 10.0.0.99, 18 esemény. A szerver ismeretlen kliensként azonosítja és eldobja a csomagokat.
+2.	Kért cím: 10.0.0.150; kérő MAC: de:ad:be:ef:00:99; fenntartott MAC: aa:bb:cc:00:00:11; 6 próbálkozás.
+3.	MAC: aa:bb:cc:00:00:33; kért cím: 10.0.1.45; kezelt hálózat: 10.0.0.0/24; 5 alkalom.
+4.	DHCP4_DECLINE; 4 esemény; a címek declined állapotba kerülnek; WARN szint.
+5.	DHCP4_RELEASE és DHCP4_LEASE_RELEASE; 8 felszabadítás. Az első a kliens kérését, a második a szerveroldali címfelszabadítást jelzi.
