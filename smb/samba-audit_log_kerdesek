@@ -1,0 +1,45 @@
+1. kérdés – A gyanús felhasználó
+
+A naplóban egy olyan kliens jelenik meg, amely rövid idő alatt szokatlanul sok fájlműveletet hajt végre. A felhasználónév önmagában nem feltétlenül árulkodó.
+- Mi a felhasználó neve?
+- Milyen IP-címről érkeznek a műveletek?
+- Mi a kliens gépneve?
+- Mi az a három művelettípus, amely együttesen különösen gyanússá teszi a tevékenységet?
+2. kérdés – Sikeres támadás vagy sikertelen próbálkozás?
+
+Egy ismeretlen kliens több megosztás könyvtárait próbálja meg elérni.
+- Hány ilyen próbálkozás található?
+- Milyen eredménnyel végződtek?
+- Sikerült-e ténylegesen hozzáférnie a fájlokhoz?
+- Melyik IP-címhez tartozik a tevékenység?
+3. kérdés – Mi történt a fájlokkal?
+
+A naplóban több olyan fájl található, amelynek neve egy szokatlan kiterjesztéssel egészül ki.
+- Mi ez a kiterjesztés?
+- Milyen művelet előzi meg a fájl tartalmának módosítását?
+- Hány ilyen átnevezés és hány írási művelet szerepel a gyanús klienshez kapcsolódóan?
+- Mire lehet következtetni ezekből az eseményekből?
+4. kérdés – Éjszakai adatgyűjtés
+
+Egy felhasználó december 11-én késő este olyan megosztáson végez olvasási műveleteket, amely érzékeny adatokat tartalmazhat.
+- Ki a felhasználó?
+- Melyik IP-címről dolgozik?
+- Melyik megosztást használja?
+- Nevezz meg legalább három olyan fájlt, amelyhez hozzáfért!
+- A napló alapján módosította vagy csak olvasta ezeket a fájlokat?
+5. kérdés – A törlés nyomai
+
+A gyanús kliens tevékenysége során nemcsak átnevezések és írások, hanem törlések is történnek.
+- Hány unlink és hány unlinkat művelet szerepel ennél a kliensnél?
+- Összesen hány sikeres törlési műveletet hajtott végre?
+- Milyen IP-címhez tartozik?
+- Miért fontos ezt az eseménysorozatot a korábbi fájlátnevezésekkel együtt vizsgálni?
+
+Megoldások
+
+Kérdés	Helyes válasz
+1.	kovacs, 10.0.0.77, PC-ISMERETLEN; 90 átnevezés, 90 írás és 45 törlés.
+2.	30 próbálkozás, mindegyik fail (Permission denied), IP: 10.0.0.99.
+3.	.locked; rename után pwrite; 90 átnevezés és 90 írás. Ransomware-szerű viselkedésre utal.
+4.	nagy, 10.0.0.22, /srv/samba/vezetes; például Koltsegvetes/2027.xlsx, Szemelyzet/elerhetosegek.xlsx, Berszamfejtes/december.xlsx. Olvasási műveletek történtek.
+5.	30 unlink és 15 unlinkat, összesen 45 sikeres törlés; IP: 10.0.0.77. A tömeges átnevezés, írás és törlés együtt adatrombolásra vagy titkosításra utalhat.
