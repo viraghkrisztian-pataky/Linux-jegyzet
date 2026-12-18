@@ -1,245 +1,207 @@
 #!/usr/bin/env bash
-# DHCP DORA tester - Bash port of DHCP_DORA.ps1
-# Uses socat for UDP send, tcpdump for capture, tshark for DHCP option decoding.
-# The generated client MAC is placed in BOOTP chaddr. Ethernet source MAC remains
-# the selected adapter's actual MAC, matching the original PowerShell UDP approach.
-
+# DHCP DORA tester for Kea DHCPv4. Sends five (by default) simulated clients.
+# Compatible with Wireshark/TShark DHCP field naming (lease time: ip_address_lease_time).
+# Requires: iproute2, socat, tcpdump, tshark, xxd, coreutils, gawk
 set -Eeuo pipefail
 
-VERSION="1.0"
-COUNT=5
-TIMEOUT_SEC=5
-NO_BROADCAST_FLAG=0
-RELEASE_AFTER=0
+VERSION="2.0"
 IFACE=""
-IFINDEX=""
-TMPDIR_DHCP=""
-declare -a RESULTS=()
+COUNT=5
+TIMEOUT=5
+RELEASE_AFTER=0
+BROADCAST_FLAG=1
 
 usage() {
-    cat <<'EOF'
-DHCP DORA Tester - Bash
+  cat <<USAGE
+DHCP DORA tester v${VERSION} (Kea DHCPv4)
 
-Használat:
-  sudo ./dhcp_dora.sh [-i interfész | -I index] [-c darab] [-t timeout]
-                      [--no-broadcast-flag] [--release-after]
+Usage: sudo $0 [-i INTERFACE] [-c CLIENTS] [-t TIMEOUT] [--release-after] [--no-broadcast-flag]
 
-Kapcsolók:
-  -i, --interface NAME       Hálózati interfész neve
-  -I, --interface-index N    Hálózati interfész indexe
-  -c, --count N              Generált DHCP-kliensek száma (1-254, alap: 5)
-  -t, --timeout SEC          OFFER/ACK várakozási idő (1-60, alap: 5)
-      --no-broadcast-flag    BOOTP broadcast flag kikapcsolása
-      --release-after        DHCPRELEASE küldése sikeres ACK után
-  -h, --help                 Súgó
+  -i, --interface NAME       Network interface (e.g. ens36)
+  -c, --count N              Number of simulated clients (1-254, default: 5)
+  -t, --timeout SEC          Wait time for each DHCP response (1-60, default: 5)
+      --release-after        Send DHCP RELEASE after successful ACK
+      --no-broadcast-flag    Clear the BOOTP broadcast flag
+  -h, --help                 Show this help
 
-Példák:
-  sudo ./dhcp_dora.sh
-  sudo ./dhcp_dora.sh -i ens36 -c 10
-  sudo ./dhcp_dora.sh -I 2 -c 5 --release-after
-EOF
+Run this only on a network you own or are authorized to test.
+USAGE
 }
-
-die() { echo "HIBA: $*" >&2; exit 1; }
 
 while (($#)); do
-    case "$1" in
-        -i|--interface) (($# >= 2)) || die "Hiányzó interfésznév."; IFACE="$2"; shift 2 ;;
-        -I|--interface-index) (($# >= 2)) || die "Hiányzó interfészindex."; IFINDEX="$2"; shift 2 ;;
-        -c|--count) (($# >= 2)) || die "Hiányzó kliensszám."; COUNT="$2"; shift 2 ;;
-        -t|--timeout) (($# >= 2)) || die "Hiányzó timeout."; TIMEOUT_SEC="$2"; shift 2 ;;
-        --no-broadcast-flag) NO_BROADCAST_FLAG=1; shift ;;
-        --release-after) RELEASE_AFTER=1; shift ;;
-        -h|--help) usage; exit 0 ;;
-        *) die "Ismeretlen paraméter: $1" ;;
-    esac
+  case "$1" in
+    -i|--interface) [[ $# -ge 2 ]] || { echo "Missing interface name" >&2; exit 2; }; IFACE="$2"; shift 2 ;;
+    -c|--count) [[ $# -ge 2 ]] || { echo "Missing client count" >&2; exit 2; }; COUNT="$2"; shift 2 ;;
+    -t|--timeout) [[ $# -ge 2 ]] || { echo "Missing timeout" >&2; exit 2; }; TIMEOUT="$2"; shift 2 ;;
+    --release-after) RELEASE_AFTER=1; shift ;;
+    --no-broadcast-flag) BROADCAST_FLAG=0; shift ;;
+    -h|--help) usage; exit 0 ;;
+    *) echo "Unknown argument: $1" >&2; usage >&2; exit 2 ;;
+  esac
 done
 
-[[ "$COUNT" =~ ^[0-9]+$ ]] && ((COUNT >= 1 && COUNT <= 254)) || die "A kliensszám 1 és 254 között lehet."
-[[ "$TIMEOUT_SEC" =~ ^[0-9]+$ ]] && ((TIMEOUT_SEC >= 1 && TIMEOUT_SEC <= 60)) || die "A timeout 1 és 60 másodperc között lehet."
-(( EUID == 0 )) || die "Futtasd rootként: sudo $0"
+[[ "$COUNT" =~ ^[0-9]+$ ]] && (( COUNT >= 1 && COUNT <= 254 )) || { echo "Client count must be 1..254" >&2; exit 2; }
+[[ "$TIMEOUT" =~ ^[0-9]+$ ]] && (( TIMEOUT >= 1 && TIMEOUT <= 60 )) || { echo "Timeout must be 1..60 seconds" >&2; exit 2; }
+(( EUID == 0 )) || { echo "Run as root: sudo $0" >&2; exit 1; }
 
-for cmd in ip socat tcpdump tshark xxd od awk; do
-    command -v "$cmd" >/dev/null 2>&1 || die "Hiányzó parancs: $cmd"
+for cmd in ip socat tcpdump tshark xxd awk od timeout; do
+  command -v "$cmd" >/dev/null 2>&1 || { echo "Missing dependency: $cmd" >&2; exit 1; }
 done
 
-TMPDIR_DHCP="$(mktemp -d -t dhcp-dora.XXXXXX)"
-cleanup() { [[ -n "${TMPDIR_DHCP:-}" && -d "$TMPDIR_DHCP" ]] && rm -rf "$TMPDIR_DHCP"; }
+if [[ -z "$IFACE" ]]; then
+  echo "Available IPv4 interfaces:"
+  ip -o -4 addr show | awk '{print "  " $2 "  " $4}'
+  read -r -p "Interface to test: " IFACE
+fi
+ip link show dev "$IFACE" >/dev/null 2>&1 || { echo "Interface not found: $IFACE" >&2; exit 1; }
+IFACE_IP="$(ip -o -4 addr show dev "$IFACE" scope global | awk 'NR==1 {split($4,a,"/"); print a[1]}')"
+[[ -n "$IFACE_IP" ]] || { echo "No global IPv4 address found on $IFACE" >&2; exit 1; }
+
+WORKDIR="$(mktemp -d /tmp/dhcp-dora.XXXXXX)"
+TCPDUMP_PID=""
+cleanup() {
+  if [[ -n "$TCPDUMP_PID" ]] && kill -0 "$TCPDUMP_PID" 2>/dev/null; then
+    kill -INT "$TCPDUMP_PID" 2>/dev/null || true
+    wait "$TCPDUMP_PID" 2>/dev/null || true
+  fi
+  rm -rf "$WORKDIR"
+}
 trap cleanup EXIT INT TERM
 
-list_interfaces() {
-    echo
-    echo "Elérhető hálózati interfészek:"
-    local n=0 name state mac ipaddr idx
-    while IFS= read -r name; do
-        [[ -n "$name" ]] || continue
-        ((n+=1))
-        state="$(cat "/sys/class/net/$name/operstate" 2>/dev/null || echo unknown)"
-        mac="$(cat "/sys/class/net/$name/address" 2>/dev/null || echo -)"
-        ipaddr="$(ip -o -4 addr show dev "$name" 2>/dev/null | awk 'NR==1 {sub(/\/.*/, "", $4); print $4}')"
-        idx="$(cat "/sys/class/net/$name/ifindex" 2>/dev/null || echo 0)"
-        printf '  %d. %-14s Index: %-4s IPv4: %-16s MAC: %-17s Állapot: %s\n' \
-            "$n" "$name" "$idx" "${ipaddr:--}" "$mac" "$state"
-    done < <(ls /sys/class/net)
+# Validate the field names against the installed tshark version before testing.
+FIELDS="$(tshark -G fields 2>/dev/null)"
+PROTO=""
+for candidate in dhcp bootp; do
+  if grep -Fq $'\t'"${candidate}.id"$'\t' <<<"$FIELDS" && \
+     grep -Fq $'\t'"${candidate}.option.dhcp"$'\t' <<<"$FIELDS" && \
+     grep -Fq $'\t'"${candidate}.ip.your"$'\t' <<<"$FIELDS"; then
+    PROTO="$candidate"
+    break
+  fi
+done
+[[ -n "$PROTO" ]] || { echo "Cannot find compatible DHCP/BOOTP fields in tshark" >&2; exit 1; }
+for suffix in option.dhcp_server_id option.subnet_mask option.router option.domain_name_server option.ip_address_lease_time; do
+  grep -Fq $'\t'"${PROTO}.${suffix}"$'\t' <<<"$FIELDS" || { echo "This tshark version does not expose required field: ${PROTO}.${suffix}" >&2; exit 1; }
+done
+
+ip_hex() {
+  local a b c d
+  IFS=. read -r a b c d <<<"$1"
+  printf '%02x%02x%02x%02x' "$a" "$b" "$c" "$d"
 }
 
-if [[ -n "$IFINDEX" ]]; then
-    IFACE="$(ip -o link show | awk -F': ' -v idx="$IFINDEX" '$1 == idx {sub(/@.*/, "", $2); print $2}')"
-    [[ -n "$IFACE" ]] || die "Nem található ilyen interfészindex: $IFINDEX"
-elif [[ -z "$IFACE" ]]; then
-    list_interfaces
-    read -r -p "Válaszd ki az interfészt (sorszám): " choice
-    [[ "$choice" =~ ^[0-9]+$ ]] || die "Érvénytelen választás."
-    IFACE="$(ls /sys/class/net | sed -n "${choice}p")"
-    [[ -n "$IFACE" ]] || die "Érvénytelen interfészválasztás."
-fi
-
-[[ -d "/sys/class/net/$IFACE" ]] || die "Nem létezik ilyen interfész: $IFACE"
-LOCAL_IP="$(ip -o -4 addr show dev "$IFACE" scope global | awk 'NR==1 {sub(/\/.*/, "", $4); print $4}')"
-[[ -n "$LOCAL_IP" ]] || die "A kiválasztott interfészen nincs globális IPv4-cím."
-IFINDEX_REAL="$(cat "/sys/class/net/$IFACE/ifindex")"
-IFACE_MAC="$(cat "/sys/class/net/$IFACE/address")"
-BROADCAST_FLAG=$((1 - NO_BROADCAST_FLAG))
-
-echo "================================================================"
-echo "DHCP DORA teszt indítása ($COUNT generált MAC-címmel)"
-echo "  Interfész     : $IFACE (Index: $IFINDEX_REAL)"
-echo "  Helyi IP      : $LOCAL_IP"
-echo "  Adapter MAC   : $IFACE_MAC"
-echo "  BroadcastFlag : $([[ $BROADCAST_FLAG -eq 1 ]] && echo ON || echo OFF)"
-echo "  Release utána : $([[ $RELEASE_AFTER -eq 1 ]] && echo IGEN || echo NEM)"
-echo "================================================================"
-
-random_hex() {
-    local bytes="$1"
-    od -An -N "$bytes" -tx1 /dev/urandom | tr -d ' \n'
-}
-
-build_packet_hex() {
-    local msg="$1" mac="$2" xid="$3" ciaddr="${4:-00000000}" requested="${5:-}" server="${6:-}"
-    local flags="0000" chaddr sname file opts
-    [[ "$BROADCAST_FLAG" -eq 1 && "$msg" -ne 7 ]] && flags="8000"
-    chaddr="${mac}00000000000000000000" # 6-byte chaddr + 10-byte padding
-    printf -v sname '%0128d' 0       # 64 bytes
-    printf -v file '%0256d' 0        # 128 bytes
-    opts="3501$(printf '%02x' "$msg")"
-    if [[ -n "$requested" ]]; then opts+="3204$(printf '%s' "$requested" | awk -F. '{printf "%02x%02x%02x%02x",$1,$2,$3,$4}')"; fi
-    if [[ -n "$server" ]]; then opts+="3604$(printf '%s' "$server" | awk -F. '{printf "%02x%02x%02x%02x",$1,$2,$3,$4}')"; fi
-    if [[ "$msg" -eq 1 || "$msg" -eq 3 ]]; then opts+="37050103060f33"; fi
-    opts+="ff"
-    # BOOTP fixed header = 236 bytes, then DHCP magic cookie and options.
-    printf '%s' "01010600${xid}0000${flags}${ciaddr}000000000000000000000000${chaddr}${sname}${file}63825363${opts}"
+# Build a BOOTP/DHCPv4 packet. Arguments: xid mac msgtype [requested-ip] [server-id] [ciaddr]
+build_packet() {
+  local xid="$1" mac="$2" msg="$3" req_ip="${4:-}" server_id="${5:-}" ciaddr="${6:-00000000}"
+  local machex flags chaddr options
+  machex="${mac//:/}"
+  if (( BROADCAST_FLAG )); then flags="8000"; else flags="0000"; fi
+  chaddr="${machex}00000000000000000000"
+  options="3501$(printf '%02x' "$msg")37050103060f33"
+  if [[ -n "$req_ip" ]]; then options+="3204$(ip_hex "$req_ip")"; fi
+  if [[ -n "$server_id" ]]; then options+="3604$(ip_hex "$server_id")"; fi
+  options+="ff"
+  # BOOTP fixed header: 236 bytes, followed by magic cookie and options.
+  local fixed="01010600${xid}0000${flags}${ciaddr}000000000000000000000000${chaddr}"
+  fixed+="$(printf '%0128s' '' | tr ' ' '0')"  # sname: 64 bytes
+  fixed+="$(printf '%0256s' '' | tr ' ' '0')"  # file: 128 bytes
+  printf '%s' "${fixed}63825363${options}"
 }
 
 send_packet() {
-    local hex="$1" destination="$2"
-    printf '%s' "$hex" | xxd -r -p | socat - "UDP4-DATAGRAM:${destination}:67,so-broadcast,bind=${LOCAL_IP}:68"
+  local hex="$1" destination="${2:-255.255.255.255}"
+  printf '%s' "$hex" | xxd -r -p | timeout 2 socat -u - "UDP4-DATAGRAM:${destination}:67,sourceport=68,broadcast,bind=${IFACE_IP}" 2>/dev/null
 }
 
-capture_reply() {
-    local outfile="$1"
-    # Capture the first DHCP server reply to the client port. Capture starts before send.
-    timeout "$TIMEOUT_SEC" tcpdump -i "$IFACE" -nn -s0 -U -c 1 -w "$outfile" \
-        'udp src port 67 and udp dst port 68' >/dev/null 2>&1 || true
+# Query the capture for a given XID and DHCP message type; return pipe-separated fields.
+get_reply() {
+  local pcap="$1" xid="$2" msg="$3"
+  tshark -r "$pcap" -Y "${PROTO}.id == 0x${xid} && ${PROTO}.option.dhcp == ${msg}" \
+    -T fields -E separator='|' -E occurrence=a -E aggregator=, \
+    -e "${PROTO}.ip.your" -e "${PROTO}.option.dhcp_server_id" -e "${PROTO}.option.subnet_mask" \
+    -e "${PROTO}.option.router" -e "${PROTO}.option.domain_name_server" -e "${PROTO}.option.ip_address_lease_time" 2>/dev/null | head -n 1
 }
 
-decode_reply() {
-    local pcap="$1"
-    [[ -s "$pcap" ]] || return 1
-    tshark -r "$pcap" -Y 'bootp' -T fields \
-        -E separator='|' -E occurrence=a -E aggregator=',' \
-        -e bootp.option.dhcp \
-        -e bootp.yiaddr \
-        -e bootp.option.dhcp_server_id \
-        -e bootp.option.subnet_mask \
-        -e bootp.option.router \
-        -e bootp.option.domain_name_server \
-        -e bootp.option.ip_lease_time 2>/dev/null | head -n 1
-}
+printf '\nDHCP DORA TESZT - Kea DHCPv4\n'
+printf 'Interfész: %s (%s)\nSzimulált kliensek: %s\nTimeout: %ss\n\n' "$IFACE" "$IFACE_IP" "$COUNT" "$TIMEOUT"
+printf '%-8s %-17s %-15s %-15s %-15s %-18s %-10s %-12s\n' 'Kliens' 'MAC-cím' 'IP-cím' 'Maszk' 'Gateway' 'DNS' 'Lease' 'Eredmény'
+printf '%s\n' '---------------------------------------------------------------------------------------------------------------'
 
-declare -a ROWS=()
-for ((n=1; n<=COUNT; n++)); do
-    MAC_HEX="$(random_hex 6)"
-    # Locally administered unicast MAC: set bit 1 and clear multicast bit.
-    first=$((16#${MAC_HEX:0:2}))
-    first=$(((first & 254) | 2))
-    printf -v first_hex '%02x' "$first"
-    MAC_HEX="${first_hex}${MAC_HEX:2}"
-    MAC_FMT="$(echo "$MAC_HEX" | sed 's/../&:/g; s/:$//' | tr '[:lower:]' '[:upper:]')"
-    XID="$(random_hex 4)"
-    XID_UP="$(echo "$XID" | tr '[:lower:]' '[:upper:]')"
+SUCCESS=0
+for ((i=1; i<=COUNT; i++)); do
+  MAC="02:00:00:$(printf '%02x' $(((i >> 16) & 255))):$(printf '%02x' $(((i >> 8) & 255))):$(printf '%02x' $((i & 255)))"
+  XID="$(od -An -N4 -tx1 /dev/urandom | tr -d ' \n')"
+  PCAP="$WORKDIR/client${i}.pcap"
+  CAPLOG="$WORKDIR/tcpdump${i}.log"
 
-    echo
-    echo "[$n/$COUNT] Kliens MAC: $MAC_FMT (XID: 0x$XID_UP)"
-    discover_pcap="$TMPDIR_DHCP/discover_${n}.pcap"
-    (capture_reply "$discover_pcap") &
-    capture_pid=$!
-    sleep 0.35
-    DISCOVER_HEX="$(build_packet_hex 1 "$MAC_HEX" "$XID")"
-    send_packet "$DISCOVER_HEX" "255.255.255.255"
-    wait "$capture_pid" || true
+  tcpdump -U -n -i "$IFACE" -w "$PCAP" 'udp src port 67 and dst port 68' >/dev/null 2>"$CAPLOG" &
+  TCPDUMP_PID=$!
+  sleep 0.4
 
-    OFFER_LINE="$(decode_reply "$discover_pcap" "$XID" || true)"
-    IFS='|' read -r OFFER_TYPE OFFER_IP OFFER_SERVER OFFER_MASK OFFER_ROUTER OFFER_DNS OFFER_LEASE <<< "$OFFER_LINE"
-    if [[ "$OFFER_TYPE" != "2" || -z "$OFFER_IP" || "$OFFER_IP" == "0.0.0.0" ]]; then
-        echo "  [O] OFFER: TIMEOUT (nem érkezett ajánlat)"
-        ROWS+=("$n|$MAC_FMT|TIMEOUT (Offer)|-|-|-|-|-|-")
-        continue
+  DISCOVER="$(build_packet "$XID" "$MAC" 1)"
+  if ! send_packet "$DISCOVER"; then
+    kill -INT "$TCPDUMP_PID" 2>/dev/null || true; wait "$TCPDUMP_PID" 2>/dev/null || true; TCPDUMP_PID=""
+    printf '%-8s %-17s %-15s %-15s %-15s %-18s %-10s %-12s\n' "Client$i" "$MAC" '-' '-' '-' '-' '-' 'SEND ERROR'
+    continue
+  fi
+
+  OFFER=""
+  for ((w=0; w<TIMEOUT*5; w++)); do
+    OFFER="$(get_reply "$PCAP" "$XID" 2 || true)"
+    [[ -n "$OFFER" ]] && break
+    sleep 0.2
+  done
+
+  if [[ -z "$OFFER" ]]; then
+    kill -INT "$TCPDUMP_PID" 2>/dev/null || true; wait "$TCPDUMP_PID" 2>/dev/null || true; TCPDUMP_PID=""
+    printf '%-8s %-17s %-15s %-15s %-15s %-18s %-10s %-12s\n' "Client$i" "$MAC" '-' '-' '-' '-' '-' 'NO OFFER'
+    continue
+  fi
+
+  IFS='|' read -r OFFER_IP SERVER_ID _ <<<"$OFFER"
+  if [[ -z "$OFFER_IP" || -z "$SERVER_ID" ]]; then
+    kill -INT "$TCPDUMP_PID" 2>/dev/null || true; wait "$TCPDUMP_PID" 2>/dev/null || true; TCPDUMP_PID=""
+    printf '%-8s %-17s %-15s %-15s %-15s %-18s %-10s %-12s\n' "Client$i" "$MAC" "${OFFER_IP:--}" '-' '-' '-' '-' 'BAD OFFER'
+    continue
+  fi
+
+  REQUEST="$(build_packet "$XID" "$MAC" 3 "${OFFER_IP%%,*}" "${SERVER_ID%%,*}")"
+  if ! send_packet "$REQUEST"; then
+    kill -INT "$TCPDUMP_PID" 2>/dev/null || true; wait "$TCPDUMP_PID" 2>/dev/null || true; TCPDUMP_PID=""
+    printf '%-8s %-17s %-15s %-15s %-15s %-18s %-10s %-12s\n' "Client$i" "$MAC" "$OFFER_IP" '-' '-' '-' '-' 'SEND ERROR'
+    continue
+  fi
+
+  ACK=""
+  NAK=""
+  for ((w=0; w<TIMEOUT*5; w++)); do
+    ACK="$(get_reply "$PCAP" "$XID" 5 || true)"
+    NAK="$(get_reply "$PCAP" "$XID" 6 || true)"
+    [[ -n "$ACK" || -n "$NAK" ]] && break
+    sleep 0.2
+  done
+
+  if [[ -n "$ACK" ]]; then
+    IFS='|' read -r IP MASK ROUTER DNS LEASE <<<"$ACK"
+    IP="${IP%%,*}"; MASK="${MASK%%,*}"; ROUTER="${ROUTER%%,*}"; DNS="${DNS%%,*}"; LEASE="${LEASE%%,*}"
+    [[ -n "$IP" ]] || IP="$OFFER_IP"
+    [[ -n "$MASK" ]] || MASK='-'; [[ -n "$ROUTER" ]] || ROUTER='-'; [[ -n "$DNS" ]] || DNS='-'; [[ -n "$LEASE" ]] || LEASE='-'
+    RESULT='ACK'; ((SUCCESS+=1))
+    if (( RELEASE_AFTER )); then
+      RELEASE="$(build_packet "$XID" "$MAC" 7 '' "${SERVER_ID%%,*}" "$(ip_hex "$IP")")"
+      send_packet "$RELEASE" "${SERVER_ID%%,*}" || true
     fi
-    [[ -n "$OFFER_SERVER" ]] || OFFER_SERVER="255.255.255.255"
-    echo "  [O] OFFER fogadva -> Felajánlott IP: $OFFER_IP | Szerver: $OFFER_SERVER"
+    printf '%-8s %-17s %-15s %-15s %-15s %-18s %-10s %-12s\n' "Client$i" "$MAC" "$IP" "$MASK" "$ROUTER" "$DNS" "$LEASE" "$RESULT"
+  elif [[ -n "$NAK" ]]; then
+    printf '%-8s %-17s %-15s %-15s %-15s %-18s %-10s %-12s\n' "Client$i" "$MAC" "$OFFER_IP" '-' '-' '-' '-' 'NAK'
+  else
+    printf '%-8s %-17s %-15s %-15s %-15s %-18s %-10s %-12s\n' "Client$i" "$MAC" "$OFFER_IP" '-' '-' '-' '-' 'NO ACK'
+  fi
 
-    ack_pcap="$TMPDIR_DHCP/ack_${n}.pcap"
-    (capture_reply "$ack_pcap") &
-    capture_pid=$!
-    sleep 0.35
-    REQUEST_HEX="$(build_packet_hex 3 "$MAC_HEX" "$XID" "00000000" "$OFFER_IP" "$OFFER_SERVER")"
-    send_packet "$REQUEST_HEX" "255.255.255.255"
-    wait "$capture_pid" || true
-
-    ACK_LINE="$(decode_reply "$ack_pcap" "$XID" || true)"
-    IFS='|' read -r ACK_TYPE ACK_IP ACK_SERVER ACK_MASK ACK_ROUTER ACK_DNS ACK_LEASE <<< "$ACK_LINE"
-    if [[ -z "$ACK_TYPE" ]]; then
-        echo "  [A] ACK: TIMEOUT (nem érkezett visszaigazolás)"
-        ROWS+=("$n|$MAC_FMT|TIMEOUT (Ack)|$OFFER_IP|$OFFER_SERVER|-|-|-|-")
-        continue
-    fi
-    [[ -n "$ACK_IP" ]] || ACK_IP="$OFFER_IP"
-    [[ -n "$ACK_SERVER" ]] || ACK_SERVER="$OFFER_SERVER"
-
-    if [[ "$ACK_TYPE" == "5" ]]; then
-        STATUS="DORA OK (ACK)"
-        echo "  [A] DHCPACK fogadva -> Sikeres címkiosztás: $ACK_IP (Lease: ${ACK_LEASE:-ismeretlen} mp)"
-    elif [[ "$ACK_TYPE" == "6" ]]; then
-        STATUS="FAILED (DHCPNAK)"
-        echo "  [A] DHCPNAK fogadva -> A szerver elutasította a kérést!"
-    else
-        STATUS="FAILED (Type $ACK_TYPE)"
-        echo "  [A] Nem várt DHCP válasz: $ACK_TYPE"
-    fi
-
-    if [[ "$RELEASE_AFTER" -eq 1 && "$ACK_TYPE" == "5" ]]; then
-        RELEASE_HEX="$(build_packet_hex 7 "$MAC_HEX" "$XID" "$(printf '%s' "$ACK_IP" | awk -F. '{printf "%02x%02x%02x%02x",$1,$2,$3,$4}')" "" "$ACK_SERVER")"
-        send_packet "$RELEASE_HEX" "$ACK_SERVER"
-        STATUS+=" + Released"
-        echo "  [-] DHCPRELEASE elküldve."
-    fi
-    ROWS+=("$n|$MAC_FMT|$STATUS|$ACK_IP|$ACK_SERVER|${ACK_MASK:--}|${ACK_ROUTER:--}|${ACK_DNS:--}|${ACK_LEASE:--}")
-    (( n < COUNT )) && sleep 0.3
+  kill -INT "$TCPDUMP_PID" 2>/dev/null || true
+  wait "$TCPDUMP_PID" 2>/dev/null || true
+  TCPDUMP_PID=""
 done
 
-echo
-echo "Összesített DORA eredmények:"
-printf '%-4s | %-17s | %-20s | %-15s | %-15s | %-15s | %-15s | %-25s | %s\n' \
-    "#" "ClientMAC" "DORA_Status" "AssignedIP" "ServerIP" "SubnetMask" "Gateway" "DNS" "LeaseTimeSec"
-printf '%s\n' "-----+-------------------+----------------------+-----------------+-----------------+-----------------+-----------------+---------------------------+-------------"
-ok=0
-for row in "${ROWS[@]}"; do
-    IFS='|' read -r c mac status ip server mask router dns lease <<< "$row"
-    printf '%-4s | %-17s | %-20s | %-15s | %-15s | %-15s | %-15s | %-25s | %s\n' \
-        "$c" "$mac" "$status" "$ip" "$server" "$mask" "$router" "$dns" "$lease"
-    [[ "$status" == DORA\ OK* ]] && ((ok+=1))
-done
-echo
-echo "Eredmény: $ok/${#ROWS[@]} sikeres DORA folyamat."
-echo "Megjegyzés: a program az eredeti PowerShell-változathoz hasonlóan a BOOTP CHADDR mezőben változtatja a kliens-MAC-et."
+printf '\nEredmény: %d/%d sikeres DHCP ACK.\n' "$SUCCESS" "$COUNT"
+if (( SUCCESS == COUNT )); then exit 0; else exit 1; fi
