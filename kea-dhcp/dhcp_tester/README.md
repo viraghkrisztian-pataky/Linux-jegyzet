@@ -90,18 +90,18 @@ Először 1, majd 5 klienssel próbáld. Ellenőrizd a Windows DHCP konzolban a 
 
 A program egymás után hajtja végre a DORA folyamatokat; nem teljesítmény-/terhelésmérő eszköz.
 
-# DHCP DORA Tester – Bash / Kea DHCPv4
+# DHCP DORA Tester – Bash v2.0
 
-A Bash változat a megadott `DHCP_DORA.ps1` program működését követi: DISCOVER → OFFER → REQUEST → ACK/NAK, opcionális RELEASE.
+Önálló Bash-alapú DHCPv4 tesztelő Kea DHCP-szerverek vizsgálatához. Alapértelmezésben öt virtuális klienst szimulál, mindegyik külön DISCOVER → OFFER → REQUEST → ACK/NAK folyamatot hajt végre, majd táblázatban jeleníti meg a kapott paramétereket.
 
-## Követelmények (Debian/Ubuntu)
+## Függőségek (Debian 12/13)
 
 ```bash
 sudo apt update
 sudo apt install -y iproute2 socat tcpdump tshark xxd coreutils gawk
 ```
 
-A `tshark` telepítésekor a csomagkezelő rákérdezhet, hogy nem root felhasználók is rögzíthessenek-e csomagokat. A scriptet ettől függetlenül rootként kell futtatni, mert a kliens UDP/68 portra köt.
+A script root jogosultságot igényel, mert a DHCP kliens UDP/68-as forrásportját használja és csomagokat rögzít.
 
 ## Futtatás
 
@@ -110,46 +110,50 @@ chmod +x dhcp_dora.sh
 sudo ./dhcp_dora.sh
 ```
 
-Példák:
+Interfész megadása:
 
 ```bash
 sudo ./dhcp_dora.sh -i ens36
-sudo ./dhcp_dora.sh -i ens36 -c 10
-sudo ./dhcp_dora.sh -I 2 -c 5 --release-after
-sudo ./dhcp_dora.sh -i ens36 -c 5 -t 10 --no-broadcast-flag
 ```
 
-## Kapcsolók
+Tíz virtuális kliens, 10 másodperces válaszidő:
 
-| Kapcsoló | Jelentés | Alapérték |
-|---|---|---|
-| `-i`, `--interface` | Hálózati interfész neve | menüből |
-| `-I`, `--interface-index` | Interfész indexe | – |
-| `-c`, `--count` | Generált kliensek száma (1–254) | 5 |
-| `-t`, `--timeout` | OFFER/ACK várakozás (1–60 mp) | 5 |
-| `--no-broadcast-flag` | BOOTP broadcast flag kikapcsolása | kikapcsolva |
-| `--release-after` | DHCPRELEASE sikeres ACK után | kikapcsolva |
+```bash
+sudo ./dhcp_dora.sh -i ens36 -c 10 -t 10
+```
 
-## Fontos műszaki megjegyzés
+Sikeres címkiosztás után DHCP RELEASE küldése:
 
-Ez a script Bash-alapú UDP tesztelő. A DHCP kliens MAC-címe a BOOTP `CHADDR` mezőben változik, de az Ethernet keret forrás-MAC-címe a Linux hálózati adapter tényleges MAC-címe marad. Ez az eredeti PowerShell-szkript működésével azonos, és nem azonos a különböző Ethernet forrás-MAC címekkel küldött L2 tesztforgalommal.
+```bash
+sudo ./dhcp_dora.sh -i ens36 --release-after
+```
 
-A program a `socat` segítségével a helyi interfész IP-címéről, UDP/68 forrásporttal küld, a `tcpdump` rögzíti a szerver UDP/67 → kliens UDP/68 válaszát, a `tshark` pedig kiolvassa a DHCP opciókat.
+## Megjelenített adatok
 
-## Kea tesztelés
+- kliens sorszáma
+- szimulált MAC-cím (BOOTP `chaddr` mező)
+- kiosztott IPv4-cím
+- alhálózati maszk
+- alapértelmezett átjáró
+- DNS-szerver
+- lease idő másodpercben
+- DORA eredmény (ACK, NAK, NO OFFER, NO ACK stb.)
 
-A Kea szerveren figyeld a naplót:
+## Fontos műszaki megjegyzések
+
+1. A különböző MAC-címek a DHCP/BOOTP `chaddr` mezőben szerepelnek. A tényleges Ethernet keret forrás-MAC-címe továbbra is a tesztgépen lévő hálózati adapter MAC-címe. Ez nem L2 MAC-cím-hamisítás.
+2. A kliensek egymás után futnak, nem egyszerre. A cél a vizsgán szükséges öt önálló címkérés ellenőrzése, nem terhelésmérés.
+3. A program a szerver válaszait `tcpdump` segítségével rögzíti, majd `tshark` segítségével dolgozza fel.
+4. A helyi gépen futó DHCP-szerver és tesztkliens közötti broadcast-visszajutás függhet a virtuális hálózati topológiától. Elsőként külön tesztklienssel vagy külön virtuális hálózati adapterrel célszerű ellenőrizni.
+5. A program forrása Bash-szintaktikai ellenőrzésen esett át, de a célrendszeren (Debian/Kea, illetve VMware/VirtualBox) végzett valós hálózati teszt még szükséges. A `socat` és `tshark` verziók közötti eltérések miatt a működést a vizsgakörnyezetben validálni kell.
+
+## Kea napló követése
 
 ```bash
 sudo journalctl -u kea-dhcp4-server -f
 ```
 
-A lease fájl helye a Kea konfigurációjától függ. A kiosztott címek a Kea lease adatbázisában is ellenőrizhetők.
 
-## Korlátok / validálás
+## v2.0.1 – TShark 4.2.x mezőnév-javítás
 
-- A script szekvenciálisan teszteli a klienseket, nem terhelésmérő.
-- A DHCP-szervernek a kiválasztott interfészhez tartozó hálózaton kell elérhetőnek lennie.
-- Ugyanazon Linux gépen futó Kea és tesztkliens esetén a helyi broadcast visszajutása nem minden hálózati konfigurációban garantált; ilyen esetben külön tesztgép vagy külön virtuális NIC ajánlott.
-- A tényleges Kea válaszformátumot, tcpdump szűrőt és tshark mezőneveket a cél Debian/Kea verzión ellenőrizni kell.
-- A forrás Bash szintaktikai ellenőrzése nem helyettesíti a valós hálózati tesztet.
+A DHCP lease idő mező neve a Wireshark/TShark 3.x–4.x verzióiban `dhcp.option.ip_address_lease_time` (régi BOOTP dissector esetén `bootp.option.ip_address_lease_time`). A korábbi szkript tévesen `option.lease_time` mezőt keresett; ezt a verzió javítja.
