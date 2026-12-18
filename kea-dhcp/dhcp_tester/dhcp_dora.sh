@@ -4,7 +4,7 @@
 # Requires: iproute2, socat, tcpdump, tshark, xxd, coreutils, gawk
 set -Eeuo pipefail
 
-VERSION="2.0"
+VERSION="2.1"
 IFACE=""
 COUNT=5
 TIMEOUT=5
@@ -122,58 +122,89 @@ get_reply() {
     -e "${PROTO}.option.router" -e "${PROTO}.option.domain_name_server" -e "${PROTO}.option.ip_address_lease_time" 2>/dev/null | head -n 1
 }
 
-printf '\nDHCP DORA TESZT - Kea DHCPv4\n'
-printf 'Interfész: %s (%s)\nSzimulált kliensek: %s\nTimeout: %ss\n\n' "$IFACE" "$IFACE_IP" "$COUNT" "$TIMEOUT"
-printf '%-8s %-17s %-15s %-15s %-15s %-18s %-10s %-12s\n' 'Kliens' 'MAC-cím' 'IP-cím' 'Maszk' 'Gateway' 'DNS' 'Lease' 'Eredmény'
-printf '%s\n' '---------------------------------------------------------------------------------------------------------------'
+printf '\nDHCP DORA TESZT - Kea DHCPv4 (v%s)\n' "$VERSION"
+printf 'Interfész: %s (%s)\nSzimulált kliensek: %s\nTimeout: %ss\n' "$IFACE" "$IFACE_IP" "$COUNT" "$TIMEOUT"
+printf 'A folyamat minden kliensnél: DISCOVER -> OFFER -> REQUEST -> ACK/NAK\n\n'
 
 SUCCESS=0
+RESULTS="$WORKDIR/results.tsv"
+: > "$RESULTS"
+
+stop_capture() {
+  if [[ -n "$TCPDUMP_PID" ]] && kill -0 "$TCPDUMP_PID" 2>/dev/null; then
+    kill -INT "$TCPDUMP_PID" 2>/dev/null || true
+    wait "$TCPDUMP_PID" 2>/dev/null || true
+  fi
+  TCPDUMP_PID=""
+}
+
 for ((i=1; i<=COUNT; i++)); do
   MAC="02:00:00:$(printf '%02x' $(((i >> 16) & 255))):$(printf '%02x' $(((i >> 8) & 255))):$(printf '%02x' $((i & 255)))"
   XID="$(od -An -N4 -tx1 /dev/urandom | tr -d ' \n')"
   PCAP="$WORKDIR/client${i}.pcap"
   CAPLOG="$WORKDIR/tcpdump${i}.log"
+  OFFER_IP="-"; SERVER_IP="-"; ASSIGNED_IP="-"
+  MASK="-"; ROUTER="-"; DNS="-"; LEASE="-"
+  D_STATUS="HIBA"; O_STATUS="-"; R_STATUS="-"; A_STATUS="-"; RESULT="SIKERTELEN"
+
+  printf '\n============================================================\n'
+  printf 'KLIENS %d/%d | MAC: %s | XID: %s\n' "$i" "$COUNT" "$MAC" "$XID"
+  printf '============================================================\n'
 
   tcpdump -U -n -i "$IFACE" -w "$PCAP" 'udp src port 67 and dst port 68' >/dev/null 2>"$CAPLOG" &
   TCPDUMP_PID=$!
   sleep 0.4
 
+  # D - DHCPDISCOVER
   DISCOVER="$(build_packet "$XID" "$MAC" 1)"
-  if ! send_packet "$DISCOVER"; then
-    kill -INT "$TCPDUMP_PID" 2>/dev/null || true; wait "$TCPDUMP_PID" 2>/dev/null || true; TCPDUMP_PID=""
-    printf '%-8s %-17s %-15s %-15s %-15s %-18s %-10s %-12s\n' "Client$i" "$MAC" '-' '-' '-' '-' '-' 'SEND ERROR'
+  if send_packet "$DISCOVER"; then
+    D_STATUS="OK"
+    printf '[D] DHCPDISCOVER elküldve  -> broadcast 255.255.255.255:67\n'
+  else
+    printf '[D] HIBA: a DHCPDISCOVER küldése nem sikerült.\n'
+    stop_capture
+    printf '%s\t%s\t%s\t%s\t%s\t%s\t%s\t%s\t%s\t%s\t%s\t%s\n' "Client$i" "$MAC" "$OFFER_IP" "$ASSIGNED_IP" "$SERVER_IP" "$MASK" "$ROUTER" "$DNS" "$LEASE" "$D_STATUS" "$O_STATUS" "$R_STATUS/$A_STATUS" >> "$RESULTS"
     continue
   fi
 
+  # O - DHCPOFFER
   OFFER=""
   for ((w=0; w<TIMEOUT*5; w++)); do
     OFFER="$(get_reply "$PCAP" "$XID" 2 || true)"
     [[ -n "$OFFER" ]] && break
     sleep 0.2
   done
-
   if [[ -z "$OFFER" ]]; then
-    kill -INT "$TCPDUMP_PID" 2>/dev/null || true; wait "$TCPDUMP_PID" 2>/dev/null || true; TCPDUMP_PID=""
-    printf '%-8s %-17s %-15s %-15s %-15s %-18s %-10s %-12s\n' "Client$i" "$MAC" '-' '-' '-' '-' '-' 'NO OFFER'
+    printf '[O] TIMEOUT: nem érkezett DHCPOFFER %ss alatt.\n' "$TIMEOUT"
+    stop_capture
+    printf '%s\t%s\t%s\t%s\t%s\t%s\t%s\t%s\t%s\t%s\t%s\t%s\n' "Client$i" "$MAC" "$OFFER_IP" "$ASSIGNED_IP" "$SERVER_IP" "$MASK" "$ROUTER" "$DNS" "$LEASE" "$D_STATUS" "TIMEOUT" "$R_STATUS/$A_STATUS" >> "$RESULTS"
+    continue
+  fi
+  IFS='|' read -r OFFER_IP SERVER_ID _OFFER_MASK _OFFER_ROUTER _OFFER_DNS _OFFER_LEASE <<< "$OFFER"
+  OFFER_IP="${OFFER_IP%%,*}"; SERVER_IP="${SERVER_ID%%,*}"
+  if [[ -z "$OFFER_IP" || -z "$SERVER_IP" ]]; then
+    printf '[O] HIBA: hibás DHCPOFFER (hiányzó kiosztott cím vagy szerverazonosító).\n'
+    stop_capture
+    printf '%s\t%s\t%s\t%s\t%s\t%s\t%s\t%s\t%s\t%s\t%s\t%s\n' "Client$i" "$MAC" "${OFFER_IP:--}" "$ASSIGNED_IP" "${SERVER_IP:--}" "$MASK" "$ROUTER" "$DNS" "$LEASE" "$D_STATUS" "HIBÁS" "$R_STATUS/$A_STATUS" >> "$RESULTS"
+    continue
+  fi
+  O_STATUS="OK"
+  printf '[O] DHCPOFFER fogadva       -> felajánlott IP: %s | DHCP-szerver: %s\n' "$OFFER_IP" "$SERVER_IP"
+
+  # R - DHCPREQUEST
+  REQUEST="$(build_packet "$XID" "$MAC" 3 "$OFFER_IP" "$SERVER_IP")"
+  if send_packet "$REQUEST"; then
+    R_STATUS="OK"
+    printf '[R] DHCPREQUEST elküldve   -> kért IP: %s | kiválasztott szerver: %s\n' "$OFFER_IP" "$SERVER_IP"
+  else
+    printf '[R] HIBA: a DHCPREQUEST küldése nem sikerült.\n'
+    stop_capture
+    printf '%s\t%s\t%s\t%s\t%s\t%s\t%s\t%s\t%s\t%s\t%s\t%s\n' "Client$i" "$MAC" "$OFFER_IP" "$ASSIGNED_IP" "$SERVER_IP" "$MASK" "$ROUTER" "$DNS" "$LEASE" "$D_STATUS" "$O_STATUS" "SEND HIBA/-" >> "$RESULTS"
     continue
   fi
 
-  IFS='|' read -r OFFER_IP SERVER_ID _ <<<"$OFFER"
-  if [[ -z "$OFFER_IP" || -z "$SERVER_ID" ]]; then
-    kill -INT "$TCPDUMP_PID" 2>/dev/null || true; wait "$TCPDUMP_PID" 2>/dev/null || true; TCPDUMP_PID=""
-    printf '%-8s %-17s %-15s %-15s %-15s %-18s %-10s %-12s\n' "Client$i" "$MAC" "${OFFER_IP:--}" '-' '-' '-' '-' 'BAD OFFER'
-    continue
-  fi
-
-  REQUEST="$(build_packet "$XID" "$MAC" 3 "${OFFER_IP%%,*}" "${SERVER_ID%%,*}")"
-  if ! send_packet "$REQUEST"; then
-    kill -INT "$TCPDUMP_PID" 2>/dev/null || true; wait "$TCPDUMP_PID" 2>/dev/null || true; TCPDUMP_PID=""
-    printf '%-8s %-17s %-15s %-15s %-15s %-18s %-10s %-12s\n' "Client$i" "$MAC" "$OFFER_IP" '-' '-' '-' '-' 'SEND ERROR'
-    continue
-  fi
-
-  ACK=""
-  NAK=""
+  # A - DHCPACK or DHCPNAK
+  ACK=""; NAK=""
   for ((w=0; w<TIMEOUT*5; w++)); do
     ACK="$(get_reply "$PCAP" "$XID" 5 || true)"
     NAK="$(get_reply "$PCAP" "$XID" 6 || true)"
@@ -182,26 +213,46 @@ for ((i=1; i<=COUNT; i++)); do
   done
 
   if [[ -n "$ACK" ]]; then
-    IFS='|' read -r IP MASK ROUTER DNS LEASE <<<"$ACK"
-    IP="${IP%%,*}"; MASK="${MASK%%,*}"; ROUTER="${ROUTER%%,*}"; DNS="${DNS%%,*}"; LEASE="${LEASE%%,*}"
-    [[ -n "$IP" ]] || IP="$OFFER_IP"
-    [[ -n "$MASK" ]] || MASK='-'; [[ -n "$ROUTER" ]] || ROUTER='-'; [[ -n "$DNS" ]] || DNS='-'; [[ -n "$LEASE" ]] || LEASE='-'
-    RESULT='ACK'; ((SUCCESS+=1))
+    # get_reply field order: yiaddr | server-id | mask | router | DNS | lease
+    IFS='|' read -r ACK_IP ACK_SERVER ACK_MASK ACK_ROUTER ACK_DNS ACK_LEASE <<< "$ACK"
+    ASSIGNED_IP="${ACK_IP%%,*}"; [[ -n "$ASSIGNED_IP" ]] || ASSIGNED_IP="$OFFER_IP"
+    ACK_SERVER="${ACK_SERVER%%,*}"; [[ -n "$ACK_SERVER" ]] && SERVER_IP="$ACK_SERVER"
+    MASK="${ACK_MASK%%,*}"; [[ -n "$MASK" ]] || MASK="-"
+    ROUTER="${ACK_ROUTER%%,*}"; [[ -n "$ROUTER" ]] || ROUTER="-"
+    DNS="${ACK_DNS//,/ , }"; [[ -n "$DNS" ]] || DNS="-"
+    LEASE="${ACK_LEASE%%,*}"; [[ -n "$LEASE" ]] || LEASE="-"
+    A_STATUS="ACK"; RESULT="SIKERES"; ((SUCCESS+=1))
+    printf '[A] DHCPACK fogadva        -> kiosztott IP: %s\n' "$ASSIGNED_IP"
+    printf '    Maszk: %s | Gateway: %s | DNS: %s | Lease: %s másodperc\n' "$MASK" "$ROUTER" "$DNS" "$LEASE"
     if (( RELEASE_AFTER )); then
-      RELEASE="$(build_packet "$XID" "$MAC" 7 '' "${SERVER_ID%%,*}" "$(ip_hex "$IP")")"
-      send_packet "$RELEASE" "${SERVER_ID%%,*}" || true
+      RELEASE="$(build_packet "$XID" "$MAC" 7 '' "$SERVER_IP" "$(ip_hex "$ASSIGNED_IP")")"
+      if send_packet "$RELEASE" "$SERVER_IP"; then
+        printf '[-] DHCPRELEASE elküldve   -> a tesztlease felszabadítását kértük.\n'
+      else
+        printf '[-] FIGYELEM: DHCPRELEASE küldése sikertelen.\n'
+      fi
     fi
-    printf '%-8s %-17s %-15s %-15s %-15s %-18s %-10s %-12s\n' "Client$i" "$MAC" "$IP" "$MASK" "$ROUTER" "$DNS" "$LEASE" "$RESULT"
   elif [[ -n "$NAK" ]]; then
-    printf '%-8s %-17s %-15s %-15s %-15s %-18s %-10s %-12s\n' "Client$i" "$MAC" "$OFFER_IP" '-' '-' '-' '-' 'NAK'
+    A_STATUS="NAK"; RESULT="ELUTASÍTVA"
+    printf '[A] DHCPNAK fogadva        -> a szerver elutasította a kérést.\n'
   else
-    printf '%-8s %-17s %-15s %-15s %-15s %-18s %-10s %-12s\n' "Client$i" "$MAC" "$OFFER_IP" '-' '-' '-' '-' 'NO ACK'
+    A_STATUS="TIMEOUT"; RESULT="NINCS ACK"
+    printf '[A] TIMEOUT: nem érkezett DHCPACK vagy DHCPNAK %ss alatt.\n' "$TIMEOUT"
   fi
 
-  kill -INT "$TCPDUMP_PID" 2>/dev/null || true
-  wait "$TCPDUMP_PID" 2>/dev/null || true
-  TCPDUMP_PID=""
+  stop_capture
+  printf '%s\t%s\t%s\t%s\t%s\t%s\t%s\t%s\t%s\t%s\t%s\t%s\n' \
+    "Client$i" "$MAC" "$OFFER_IP" "$ASSIGNED_IP" "$SERVER_IP" "$MASK" "$ROUTER" "$DNS" "$LEASE" "$D_STATUS" "$O_STATUS" "$R_STATUS/$A_STATUS" >> "$RESULTS"
+  (( i < COUNT )) && sleep 0.3
 done
 
-printf '\nEredmény: %d/%d sikeres DHCP ACK.\n' "$SUCCESS" "$COUNT"
+printf '\n\n====================== ÖSSZESÍTŐ TÁBLÁZAT ======================\n'
+printf '%-8s %-17s %-15s %-15s %-15s %-15s %-18s %-30s %-10s %-8s %-8s %-12s\n' \
+  'Kliens' 'MAC-cím' 'OFFER IP' 'ACK IP' 'DHCP-szerver' 'Maszk' 'Gateway' 'DNS' 'Lease' 'DISCOVER' 'OFFER' 'REQUEST/ACK'
+printf '%s\n' '---------------------------------------------------------------------------------------------------------------------------------------------------------------'
+while IFS=$'\t' read -r C MAC OIP AIP SIP MASK ROUTER DNS LEASE DS OS RS; do
+  printf '%-8s %-17s %-15s %-15s %-15s %-15s %-18s %-30s %-10s %-8s %-8s %-12s\n' \
+    "$C" "$MAC" "$OIP" "$AIP" "$SIP" "$MASK" "$ROUTER" "$DNS" "$LEASE" "$DS" "$OS" "$RS"
+done < "$RESULTS"
+printf '\nEredmény: %d/%d sikeres DHCP DORA folyamat.\n' "$SUCCESS" "$COUNT"
 if (( SUCCESS == COUNT )); then exit 0; else exit 1; fi
