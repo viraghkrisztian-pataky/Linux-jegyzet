@@ -90,18 +90,20 @@ Először 1, majd 5 klienssel próbáld. Ellenőrizd a Windows DHCP konzolban a 
 
 A program egymás után hajtja végre a DORA folyamatokat; nem teljesítmény-/terhelésmérő eszköz.
 
-# DHCP DORA Tester – Bash v2.0
+# DHCP DORA Tester Bash v2.1
 
-Önálló Bash-alapú DHCPv4 tesztelő Kea DHCP-szerverek vizsgálatához. Alapértelmezésben öt virtuális klienst szimulál, mindegyik külön DISCOVER → OFFER → REQUEST → ACK/NAK folyamatot hajt végre, majd táblázatban jeleníti meg a kapott paramétereket.
+Kea DHCPv4 szerver tesztelésére szolgáló Bash program. Alapértelmezésben 5 különálló virtuális DHCP-klienssel végzi el a DORA folyamatot.
 
-## Függőségek (Debian 12/13)
+## Követelmények
+
+Debian/Ubuntu:
 
 ```bash
 sudo apt update
 sudo apt install -y iproute2 socat tcpdump tshark xxd coreutils gawk
 ```
 
-A script root jogosultságot igényel, mert a DHCP kliens UDP/68-as forrásportját használja és csomagokat rögzít.
+A program root jogosultságot igényel, mert DHCP kliensoldali UDP/68 forgalmat kezel és csomagokat küld.
 
 ## Futtatás
 
@@ -110,50 +112,38 @@ chmod +x dhcp_dora.sh
 sudo ./dhcp_dora.sh
 ```
 
-Interfész megadása:
+Interfész megadásával:
 
 ```bash
 sudo ./dhcp_dora.sh -i ens36
 ```
 
-Tíz virtuális kliens, 10 másodperces válaszidő:
+Tíz klienssel, 8 másodperces válaszidővel:
 
 ```bash
-sudo ./dhcp_dora.sh -i ens36 -c 10 -t 10
+sudo ./dhcp_dora.sh -i ens36 -c 10 -t 8
 ```
 
-Sikeres címkiosztás után DHCP RELEASE küldése:
+Sikeres ACK után DHCP RELEASE küldése:
 
 ```bash
 sudo ./dhcp_dora.sh -i ens36 --release-after
 ```
 
-## Megjelenített adatok
+## DORA folyamat
 
-- kliens sorszáma
-- szimulált MAC-cím (BOOTP `chaddr` mező)
-- kiosztott IPv4-cím
-- alhálózati maszk
-- alapértelmezett átjáró
-- DNS-szerver
-- lease idő másodpercben
-- DORA eredmény (ACK, NAK, NO OFFER, NO ACK stb.)
+Minden szimulált kliensnél külön megjelenik:
 
-## Fontos műszaki megjegyzések
+- **D – DHCPDISCOVER:** klienskérés elküldése broadcast címre.
+- **O – DHCPOFFER:** a szerver ajánlatának fogadása, felajánlott IP és szerverazonosító.
+- **R – DHCPREQUEST:** a felajánlott IP és a kiválasztott DHCP-szerver kérése.
+- **A – DHCPACK vagy DHCPNAK:** a szerver végleges válasza és a kiosztott paraméterek.
 
-1. A különböző MAC-címek a DHCP/BOOTP `chaddr` mezőben szerepelnek. A tényleges Ethernet keret forrás-MAC-címe továbbra is a tesztgépen lévő hálózati adapter MAC-címe. Ez nem L2 MAC-cím-hamisítás.
-2. A kliensek egymás után futnak, nem egyszerre. A cél a vizsgán szükséges öt önálló címkérés ellenőrzése, nem terhelésmérés.
-3. A program a szerver válaszait `tcpdump` segítségével rögzíti, majd `tshark` segítségével dolgozza fel.
-4. A helyi gépen futó DHCP-szerver és tesztkliens közötti broadcast-visszajutás függhet a virtuális hálózati topológiától. Elsőként külön tesztklienssel vagy külön virtuális hálózati adapterrel célszerű ellenőrizni.
-5. A program forrása Bash-szintaktikai ellenőrzésen esett át, de a célrendszeren (Debian/Kea, illetve VMware/VirtualBox) végzett valós hálózati teszt még szükséges. A `socat` és `tshark` verziók közötti eltérések miatt a működést a vizsgakörnyezetben validálni kell.
+A végső táblázat külön oszlopban tartalmazza az OFFER IP-t, az ACK IP-t, a DHCP-szerver címét, maszkot, gateway-t, DNS-t, lease időt és a D/O/R/A lépések eredményét.
 
-## Kea napló követése
+## Fontos korlátok
 
-```bash
-sudo journalctl -u kea-dhcp4-server -f
-```
-
-
-## v2.0.1 – TShark 4.2.x mezőnév-javítás
-
-A DHCP lease idő mező neve a Wireshark/TShark 3.x–4.x verzióiban `dhcp.option.ip_address_lease_time` (régi BOOTP dissector esetén `bootp.option.ip_address_lease_time`). A korábbi szkript tévesen `option.lease_time` mezőt keresett; ezt a verzió javítja.
+- A program a DHCP/BOOTP `CHADDR` mezőben használ egyedi, helyileg adminisztrált MAC-címeket. Az Ethernet keret tényleges forrás MAC-címe a tesztinterfész MAC-címe marad; ez nem L2 MAC-cím-hamisítás.
+- A kliensek egymás után futnak, nem párhuzamos terhelésmérés történik.
+- A szkript Bash-szintaktikai ellenőrzése megtörtént, de a konkrét hálózaton való működést a felhasználó Kea laborjában kell ellenőrizni.
+- A DHCP-tesztet kizárólag saját vagy engedéllyel tesztelt hálózaton futtasd.
