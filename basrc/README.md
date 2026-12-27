@@ -31,11 +31,10 @@ cp ~/.bashrc ~/.bashrc.backup
 
 ### 2. Download the configuration
 
-Clone the repository:
+Get the file:
 
 ```bash
-git clone https://github.com/YOUR_USERNAME/bashrc.git
-cd bashrc
+wget https://raw.githubusercontent.com/viraghkrisztian-pataky/Linux-jegyzet/refs/heads/main/basrc/bashrc
 ```
 
 ### 3. Install
