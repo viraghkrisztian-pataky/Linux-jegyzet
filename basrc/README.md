@@ -193,3 +193,164 @@ MIT License
 Feel free to use, modify and distribute this configuration.
 
 Contributions, suggestions and improvements are welcome!
+
+# SystemUpdate
+
+A simple yet powerful Linux system maintenance and update script for Debian-based distributions.
+
+`systemupdate` automates package updates, system cleanup, journal maintenance and rEFInd bootloader updates in a single command.
+
+Designed for Linux users and system administrators who want to keep their systems up to date and clean with minimal effort.
+
+## Features
+
+- Updates package repositories.
+- Performs a complete system upgrade using `apt full-upgrade`.
+- Automatically removes unused packages.
+- Cleans the APT package cache.
+- Displays current system journal disk usage.
+- Removes journal entries older than 30 days.
+- Automatically detects and updates rEFInd when installed.
+- Displays the currently running Linux kernel.
+- Uses colored terminal output for better readability.
+
+## Requirements
+
+- Debian-based Linux distribution.
+- APT package manager.
+- Bash-compatible system environment with `/bin/sh`.
+- `sudo` privileges.
+- `systemd` journal (`journalctl`) for journal maintenance.
+- Optional: rEFInd boot manager.
+
+## Installation
+
+### 1. Clone the repository
+
+```bash
+git clone https://github.com/YOUR_USERNAME/systemupdate.git
+cd systemupdate
+```
+
+### 2. Install the script
+
+Copy the script to `/usr/local/bin`:
+
+```bash
+sudo install -m 755 systemupdate /usr/local/bin/systemupdate
+```
+
+### 3. Run the updater
+
+```bash
+sudo systemupdate
+```
+
+## Usage
+
+Simply execute:
+
+```bash
+sudo systemupdate
+```
+
+The script performs the following maintenance operations automatically.
+
+### Update process
+
+**1. Update package repositories**
+
+```bash
+sudo apt update
+```
+
+**2. Perform a full system upgrade**
+
+```bash
+sudo apt full-upgrade -y
+```
+
+**3. Remove unused packages**
+
+```bash
+sudo apt autoremove -y
+```
+
+**4. Clean package cache**
+
+```bash
+sudo apt autoclean -y
+sudo apt clean
+```
+
+**5. Check system journal usage**
+
+```bash
+journalctl --disk-usage
+```
+
+**6. Remove journal entries older than 30 days**
+
+```bash
+sudo journalctl --vacuum-time=30d
+```
+
+**7. Update rEFInd (if installed)**
+
+The script checks whether `refind-install` is available. If detected, it executes:
+
+```bash
+sudo refind-install
+sudo refind-mkdefault
+```
+
+**8. Display current kernel version**
+
+```bash
+uname -r
+```
+
+## Example Output
+
+```text
+==> apt update...
+==> Running full-upgrade...
+==> Removing unused packages...
+==> Cleaning package cache...
+==> Checking journal size...
+Archived and active journals take up ...
+==> Removing journal logs older than 30 days...
+==> Journal cleanup finished.
+==> Updating rEFInd...
+==> Current kernel: 6.x.x
+==> All Updates & Cleanups Finished
+```
+
+The exact output depends on the system configuration and available updates.
+
+## Important Notes
+
+- `apt full-upgrade` may install or remove packages to complete dependency changes. Review package changes before running automated upgrades on critical systems.
+- The script requires administrative privileges.
+- Journal cleanup permanently removes older journal entries.
+- rEFInd maintenance is performed only when `refind-install` is available.
+- A reboot may be necessary after kernel or bootloader updates.
+- This script is manually executed. It does not configure automatic updates or a systemd timer.
+
+## Compatibility
+
+| Distribution | Compatibility |
+|---|---|
+| Debian | Yes |
+| Ubuntu | Yes |
+| Linux Mint | Yes |
+| Kali Linux | Yes |
+| Other APT-based distributions | Expected, not extensively tested |
+
+## License
+
+MIT License
+
+Free to use, modify and distribute.
+
+Contributions and improvements are welcome!
