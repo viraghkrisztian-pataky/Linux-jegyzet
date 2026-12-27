@@ -228,8 +228,7 @@ Designed for Linux users and system administrators who want to keep their system
 ### 1. Clone the repository
 
 ```bash
-git clone https://github.com/YOUR_USERNAME/systemupdate.git
-cd systemupdate
+wget https://raw.githubusercontent.com/viraghkrisztian-pataky/Linux-jegyzet/refs/heads/main/basrc/systemupdate.sh
 ```
 
 ### 2. Install the script
